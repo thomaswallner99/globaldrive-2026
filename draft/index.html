@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlobalDrive 2026/27 · Internet of Logistics (demo)</title>
+<meta name="description" content="Demo of a redesigned GlobalDrive website: one depot scene, nine theses, one connected network.">
+<style>
+:root{
+  --ink:#0F2233;--text:#22313f;--muted:#5b6b78;--line:#dbe3e8;--bg:#ffffff;--soft:#f3f7f6;
+  --teal:#0F766E;--teal-dark:#0B5752;--teal-light:#d7efec;--accent:#F06A28;--accent-soft:#fff1e8;
+  --L1:#8FD3C3;--L2:#4FB0A5;--L3:#2A8C8C;--L4:#1D6273;--L5:#153E5C;--L6:#3b3f46;
+  --radius:10px;--maxw:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.5}
+a{color:var(--teal)}
+h1,h2,h3,h4{color:var(--ink);line-height:1.2;margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.demo-flag{background:var(--ink);color:#cfe3df;font-size:.78rem;text-align:center;padding:5px 10px}
+/* header */
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:20px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--L1),var(--L5));display:inline-block}
+header nav{margin-left:auto;display:flex;gap:4px}
+header nav a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:8px}
+header nav a:hover{background:var(--soft)}
+/* hero */
+.hero{padding:28px 0 8px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.hero h1{font-size:clamp(1.6rem,3.2vw,2.5rem);margin:6px 0 8px;max-width:900px}
+.hero p.lead{margin:0;color:var(--muted);max-width:820px;font-size:1.05rem}
+.paths{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.9rem;text-decoration:none;border:1.5px solid var(--teal);color:var(--teal);background:#fff;cursor:pointer}
+.btn.primary{background:var(--teal);color:#fff}
+.btn:hover{filter:brightness(.95)}
+/* explorer */
+.roles{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 -6px}.roles .cap{font-size:.85rem;font-weight:700;color:var(--ink);margin-right:4px}.rbtn{all:unset;cursor:pointer;font-size:.85rem;padding:7px 13px;border-radius:999px;border:1.5px solid var(--accent);color:#b4471a;background:#fff}.rbtn[aria-pressed=true]{background:var(--accent);color:#fff}.rbtn:focus-visible{outline:3px solid var(--ink)}
+.explorer{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:16px;margin:20px auto 8px}
+.layers{display:flex;flex-direction:column;gap:6px}
+.layers .cap{font-size:.78rem;color:var(--muted);margin:0 0 2px}
+.lbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:.86rem;line-height:1.25;transition:transform .15s,border-color .15s}
+.lbtn b{display:grid;place-items:center;min-width:34px;height:34px;border-radius:8px;color:#fff;font-size:.85rem}
+.lbtn:hover{border-color:var(--teal);transform:translateX(3px)}
+.lbtn[aria-pressed=true]{border-color:var(--ink);box-shadow:0 4px 14px rgba(15,34,51,.14);background:var(--soft)}
+.lbtn:focus-visible{outline:3px solid var(--accent)}
+.lbtn.all b{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.stage{align-self:start;position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(#f5faf9,#e9f2f0);overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.stage .tools{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.chip-btn{all:unset;cursor:pointer;font-size:.78rem;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.chip-btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stage .flag{position:absolute;left:10px;bottom:8px;font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.85);padding:2px 7px;border-radius:6px}
+.o{transition:opacity .25s}
+.o.dim{opacity:.16}
+.o.lit{filter:drop-shadow(0 0 4px rgba(240,106,40,.55))}
+.hs{cursor:pointer;transition:opacity .25s}
+.hs .dot{fill:var(--accent);stroke:#fff;stroke-width:2.5}
+.hs .pulse{fill:var(--accent);opacity:.35;transform-origin:center;transform-box:fill-box;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.45}100%{transform:scale(2.3);opacity:0}}
+.hs text{fill:#fff;font-weight:700;font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hs.open .dot{fill:#fff;stroke:var(--muted);stroke-dasharray:4 3}
+.hs.open text{fill:var(--muted)}
+.hs.active .dot{fill:var(--ink)}
+.hs.dim{opacity:.15}
+.hs:focus{outline:none}.hs:focus-visible .dot{stroke:var(--ink);stroke-width:4}
+.lbl{font-size:11px;fill:var(--ink);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fff;align-self:start;max-height:640px;overflow:auto}
+.panel .tag{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.panel h3{margin:6px 0 4px;font-size:1.08rem}
+.panel .who{color:var(--muted);font-size:.86rem;margin-bottom:8px}
+.panel p{margin:6px 0;font-size:.92rem}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.chip{font-size:.72rem;padding:3px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.tlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.tlist button{all:unset;cursor:pointer;font-size:.86rem;padding:8px 10px;border-radius:8px;background:var(--soft);display:flex;gap:8px}
+.tlist button b{color:var(--accent)}
+.tlist button:hover{background:var(--teal-light)}
+.hint{font-size:.78rem;color:var(--muted)}
+/* sections */
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+section.block.soft{background:var(--soft)}
+.sec-head{max-width:820px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:6px 0 8px}
+.sec-head p{margin:0;color:var(--muted)}
+.analogy{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.analogy div{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.analogy .from{font-size:.8rem;color:var(--muted)}
+.analogy .to{font-weight:700;color:var(--ink);font-size:1.05rem;margin:4px 0 6px}
+.analogy p{margin:0;font-size:.9rem}
+.eco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.stack{display:grid;grid-template-columns:1fr 54px;gap:8px}
+.stack .col{display:flex;flex-direction:column;gap:7px}
+.sl{all:unset;box-sizing:border-box;cursor:pointer;border-radius:var(--radius);padding:14px 16px;color:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center;transition:transform .15s}
+.sl:hover{transform:translateX(4px)}
+.sl[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.sl small{opacity:.85;font-size:.78rem}
+.sl.side{writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center;padding:14px 8px}
+.sl.side:hover{transform:rotate(180deg) translateX(4px)}
+.flowline{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:10px}
+.ecopanel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.ecopanel ul{margin:8px 0 0;padding-left:18px}
+.ecopanel li{margin:3px 0}
+/* thesis overview + sections */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:12px}
+.tcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:#fff;transition:border-color .15s,transform .15s}
+.tcard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.tcard .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;margin-right:6px}
+.tcard.open .n{background:#fff;color:var(--muted);border:1.5px dashed var(--muted)}
+.tcard h4{font-size:.95rem;margin:8px 0 4px}
+.tcard span{font-size:.8rem;color:var(--muted)}
+article.thesis{padding:40px 0;border-top:1px dashed var(--line)}
+.th-head{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.th-head .num{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.th-head h3{font-size:clamp(1.2rem,2vw,1.6rem);margin:6px 0 6px}
+.th-head .who{color:var(--muted);margin-bottom:10px}
+.kq{background:var(--accent-soft);border-left:0;border-radius:var(--radius);padding:12px 14px;margin:12px 0;font-size:.98rem}
+.kq b{color:var(--accent)}
+.meta{background:var(--soft);border-radius:var(--radius);padding:14px;font-size:.86rem}
+.meta div{margin-bottom:8px}
+.meta b{display:block;color:var(--ink);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.meta a{cursor:pointer}
+.demo{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff}
+.demo-title{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.demo-title .try{background:var(--accent);color:#fff;font-weight:700;font-size:.75rem;padding:3px 9px;border-radius:999px;letter-spacing:.05em}
+.demo-title h4{font-size:1.05rem}
+.illu{font-size:.76rem;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.placeholder{border:2px dashed var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--muted);background:var(--soft)}
+.back{font-size:.85rem;display:inline-block;margin-top:14px}
+/* controls */
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px;margin-bottom:16px}
+.ctl label{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:4px}
+.ctl select,.ctl input[type=range]{width:100%}
+select{font:inherit;font-size:.9rem;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;white-space:nowrap;max-width:100%}
+.seg button{all:unset;cursor:pointer;padding:7px 11px;font-size:.82rem}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.val{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--soft);border-radius:var(--radius);padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:.75rem}
+.kpi strong{font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi.hi{background:var(--ink)}
+.kpi.hi small{color:#b9d6d2}
+.kpi.hi strong{color:#fff;font-size:1.6rem}
+.bars{margin-top:8px}
+.barrow{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:6px 0;font-size:.85rem}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--soft)}
+.bar span{height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.preset{font-size:.82rem}
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.member{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--radius);padding:12px;background:#fff}
+.avatar{min-width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.member b{display:block;color:var(--ink)}
+.member span{font-size:.8rem;color:var(--muted)}
+.partners{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.partners div{border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;background:#fff;font-weight:700;color:var(--ink)}
+.partners small{display:block;font-weight:400;color:var(--muted)}
+footer{padding:28px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+/* mobile */
+@media (max-width:1100px){
+  .explorer{grid-template-columns:200px minmax(0,1fr)}
+  .explorer .panel{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  header nav{display:none}
+  .hero{padding-top:18px}
+  .paths{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .paths .btn{flex:none}
+  .explorer{grid-template-columns:1fr;gap:10px}
+  .roles{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.rbtn{flex:none}
+  .layers{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .layers .cap{display:none}
+  .lbtn{flex:none;padding:6px 10px 6px 6px}
+  .lbtn span{display:none}
+  .lbtn b{min-width:30px;height:30px}
+  .lbtn.all span{display:inline}
+  .hs .dot,.hs .pulse{r:20px}
+  .hs text{font-size:20px}
+  .lbl{font-size:16px}
+  .analogy{grid-template-columns:1fr}
+  .eco{grid-template-columns:1fr}
+  .th-head{grid-template-columns:1fr}
+  .barrow{grid-template-columns:92px minmax(0,1fr) 70px;font-size:.78rem}
+}
+
+/* ===== landing + hero (rebuild 09.12.) ===== */
+header.site{position:fixed;left:0;right:0;top:0}
+body.page{padding-top:58px}
+body.landing header.site{transform:translateY(-100%)}
+header.site{transition:transform .35s ease}
+.intro{position:relative;background:#fff}
+.intro-pin{position:sticky;top:0;height:var(--vh,100vh);overflow:hidden}
+.intro .media{position:absolute;z-index:1;overflow:hidden;background:#0d2a3a;will-change:left,top,width,height}
+.intro .media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 34%}
+.intro .media .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,51,.15) 0%,rgba(10,34,51,.25) 45%,rgba(10,34,51,.7) 100%)}
+.intro .media .logos{position:absolute;left:58%;top:50%;width:clamp(150px,19vw,270px);transform:translate(-50%,-50%);opacity:0}
+.intro .land{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 6vw 9vh;color:#fff;z-index:2}
+.intro .land .k{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.intro .land .t{font-size:clamp(2rem,5.4vw,4.4rem);font-weight:700;line-height:1.05;margin:10px 0 14px;max-width:14ch}
+.intro .land .cue{display:flex;align-items:center;gap:10px;font-size:.9rem;opacity:.9}
+.intro .land .cue i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
+.intro .land .cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+.intro .htext{position:absolute;z-index:2;opacity:0}
+.intro .htext h1{font-size:clamp(1.9rem,3.6vw,3.1rem);letter-spacing:-.01em;margin:10px 0 14px}
+.intro .htext .lead{color:var(--muted);font-size:1.04rem;margin:0 0 22px;max-width:520px}
+.personas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:540px}
+.pbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:.9rem;font-weight:600;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.pbtn svg{flex:none;width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pbtn:hover,.pbtn:focus-visible{border-color:var(--teal);box-shadow:0 4px 14px rgba(15,34,51,.10)}
+.pbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pbtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pbtn[aria-pressed=true] svg{stroke:#fff}
+.gapbox{max-width:540px;min-height:86px;margin-top:14px;font-size:.92rem;color:var(--text)}
+.gapbox .gk{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.gapbox p{margin:4px 0 0}
+.gapbox .draft{font-size:.72rem;color:var(--muted);margin-left:6px;font-weight:400;letter-spacing:0;text-transform:none}
+.rolepill{display:none;align-items:center;gap:6px;font-size:.8rem;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.rolepill.on{display:inline-flex}
+.rolepill button{all:unset;cursor:pointer;color:var(--teal);font-weight:600}
+/* ===== truck journey ===== */
+.jgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.jstage{position:sticky;top:86px;background:var(--soft);border-radius:var(--radius);padding:22px 22px 16px}
+.jstage svg{display:block;width:100%;height:auto}
+.jcap{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:8px}
+.jcap b{color:var(--ink)}
+.slot rect.fill{transition:opacity .45s ease,transform .45s ease;transform-box:fill-box;transform-origin:center bottom}
+.slot.off rect.fill{opacity:0;transform:translateY(-24px)}
+.slot.off text{opacity:0}
+.slot text{transition:opacity .45s;font-size:12px;font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central}
+#truckG{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.jsteps{display:flex;flex-direction:column;gap:0}
+.jstep{min-height:62vh;padding:8px 0 40px;opacity:.35;transition:opacity .35s}
+.jstep:last-child{min-height:48vh}
+.jstep.on{opacity:1}
+.jstep .lt{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jstep .lt i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.jstep h3{font-size:1.5rem;margin:8px 0 6px}
+.jstep .q{font-style:italic;color:var(--muted);margin:0 0 10px}
+.jstep p{margin:0 0 12px}
+.jstep .ts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.jstep .ts a{font-size:.82rem;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.jstep .ts a.mine{border-color:var(--accent);background:var(--accent-soft)}
+.jstep .ts a:hover{border-color:var(--teal)}
+.jstep .yours{font-size:.85rem;color:#b4471a;margin:0 0 8px;display:none}
+.jstep.mine .yours{display:block}
+.jstep .more{font-size:.85rem;cursor:pointer}
+.jstep .note{font-size:.85rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:8px 10px}
+/* ===== thesis pages as own views ===== */
+body.page #top,body.page main>section:not(#theses),body.page #theses .sec-head,body.page #tgrid{display:none}
+body.page article.thesis{display:none}
+body.page article.thesis.show{display:block;border-top:0;padding-top:28px}
+article.thesis{display:none}
+.pagebar{display:none}
+body.page .pagebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 0}
+.pagebar a{font-size:.9rem;font-weight:600;text-decoration:none}
+.sharebtn{all:unset;cursor:pointer;font-size:.85rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+.sharebtn:hover{border-color:var(--teal)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.facts div{background:var(--soft);border-radius:var(--radius);padding:12px 14px;font-size:.9rem}
+.facts b{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.tbc{font-size:.72rem;font-weight:600;color:#b4471a;background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.logopanel{margin-top:24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:#0d2a3a;border-radius:var(--radius);padding:22px 28px;color:#cfe0ea;font-size:.88rem}
+.logopanel img{width:200px;height:auto}
+.logopanel p{margin:0;max-width:520px}
+@media (max-width:900px){
+  .jgrid{grid-template-columns:1fr;gap:0}
+  .jstage{top:58px;z-index:5;padding:12px 12px 8px;border-radius:0 0 var(--radius) var(--radius);box-shadow:0 6px 14px rgba(15,34,51,.08)}
+  .jstep{min-height:auto;padding:28px 0 28px;opacity:1}
+  .personas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:1fr}
+  .intro .htext .lead{font-size:.95rem;margin-bottom:14px}
+  .gapbox{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){#truckG,.slot rect.fill,header.site{transition:none}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="#top"><i></i>GlobalDrive · Internet of Logistics</a>
+  <span class="rolepill" id="rolePill"></span>
+  <nav aria-label="Main"><a href="#top">Start</a><a href="#journey">Ecosystem</a><a href="#explore">Depot</a><a href="#theses">Theses</a><a href="#team">Team</a></nav>
+</div></header>
+
+<section class="intro" id="top" aria-label="Start">
+  <div class="intro-pin" id="pin">
+    <div class="media" id="media">
+      <img class="photo" src="assets/landing.jpg" alt="A truck crossing a bridge over a lake, seen from above" fetchpriority="high">
+      <div class="shade" id="shade"></div>
+      <img class="logos" id="logos" src="assets/partners-white.png" alt="Project partners: TRATON Group, MAN, Scania, Technical University of Munich and ITRL">
+      <div class="land" id="land"><div class="k">GlobalDrive 2026/27 · Munich × Stockholm</div><div class="t">The Internet of Logistics</div><div class="cue"><i></i>Scroll to start</div></div>
+    </div>
+    <div class="htext" id="htext">
+      <div class="eyebrow">GlobalDrive 2026/27 · TUM × KTH</div>
+      <h1>The Electric Truck is here: The Ecosystem is missing?</h1>
+      <p class="lead">Nine theses from Munich and Stockholm work on what has to happen around the truck. Choose your perspective to start the journey.</p>
+      <div class="personas" id="personas" role="group" aria-label="Choose your perspective"></div>
+      <div class="gapbox" id="gapBox" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="block" id="journey"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">The Internet of Logistics</div>
+    <h2>One truck, six layers</h2>
+    <p>On the internet, independent networks cooperate because they share rules. Road freight needs the same: the truck is ready, but it only pays off when charging, data, operations, business models and regulation work together. Scroll and load the truck, layer by layer.</p>
+  </div>
+  <div class="jgrid">
+    <div class="jstage"><svg id="truckSvg" viewBox="0 0 640 250" role="img" aria-label="An electric truck that gets one cargo box per layer"></svg><div class="jcap"><span id="jcapL">Empty truck</span><span><b id="jcapN">0</b> of 6 layers loaded</span></div></div>
+    <div class="jsteps" id="jsteps"></div>
+  </div>
+</div></section>
+
+<section class="block soft" id="explore"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Where it happens</div>
+    <h2>Nine theses, one depot</h2>
+    <p>Each number is one thesis, placed where it happens. Pick a layer to light up what belongs to it.</p>
+  </div>
+  <div class="explorer" id="explorer">
+    <div class="layers" id="layerCol" role="group" aria-label="Layers"><p class="cap">Layers of the Internet of Logistics</p></div>
+    <div class="stage">
+      <svg id="scene" role="img" aria-label="Oblique top view of a logistics depot and its surroundings with one clickable point per thesis"></svg>
+      <div class="tools"><button class="chip-btn" id="linkBtn" aria-pressed="false">Show connections</button></div>
+      <span class="flag">Sketch · not to scale</span>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="block" id="theses"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Research</div>
+    <h2>Nine theses, one network</h2>
+    <p>Each thesis has its own page with a link you can share. Working titles as of 09.12.2026, texts are drafts for the authors to check.</p>
+  </div>
+  <div class="tgrid" id="tgrid"></div>
+  <div class="pagebar wrap" style="padding-left:0;padding-right:0"><a href="#theses" id="backAll">← All theses</a><button class="sharebtn" id="shareBtn">Copy link to this thesis</button></div><div id="thesisPages"></div>
+</div></section>
+
+<section class="block soft" id="team"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">People</div>
+    <h2>Team and partners</h2>
+    <p>Nine students from Munich and Stockholm built this project together.</p>
+  </div>
+  <div class="team" id="teamGrid"></div>
+  <div class="logopanel"><img src="assets/partners-white.png" alt="TRATON Group, MAN, Scania, Technical University of Munich and ITRL"><p>GlobalDrive is a student research project of the Technical University of Munich and KTH Royal Institute of Technology with its Integrated Transport Research Lab (ITRL), together with the TRATON Group and its brands MAN and Scania.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">GlobalDrive 2026/27 · Internet of Logistics · Workshop demo of 09.12.2026, not the published website. Draft texts and illustrative numbers.</div></footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ===== Layers (texts taken over from the current GlobalDrive site) ===== */
+const LAYERS=[
+ {id:5,name:"Business Models",q:"Who takes part, and why?",color:"var(--L5)",
+  d:"The rules and incentives of the overall network. How can logistics become an open, shared system that new participants can join, and how is value created and distributed?",
+  covers:["Open network design inspired by internet protocols","Incentives and pricing for shared infrastructure","New participants such as privately owned autonomous vehicles","Business models for data and services"],
+  scene:"Shared chargers, the neighbour depot, visiting trucks and public charging sites."},
+ {id:4,name:"Operations & Control",q:"What happens when, and where?",color:"var(--L4)",
+  d:"Day-to-day decisions in the network: routing and dispatching, charging schedules and reservations, and the operation of autonomous trucks at hubs and rest areas.",
+  covers:["Routing and dispatching","Charging reservations and strategies","Autonomous operations at rest areas and sites","Fleet replanning after disruptions"],
+  scene:"Control office, loading ramps and every charger that has to be scheduled."},
+ {id:3,name:"Information Exchange",q:"What is shared, with whom?",color:"var(--L3)",
+  d:"The information that flows between companies and systems. Which data are needed in real time, how are they exchanged securely, and what is information actually worth for decisions?",
+  covers:["Real-time information flows and system architecture","Data sharing between fleets and charging providers","Cybersecurity","Value of information"],
+  scene:"The data links, the cloud and the control office."},
+ {id:2,name:"Data Acquisition & Processing",q:"What is measured and decided on board?",color:"var(--L2)",
+  d:"Sensors, connectivity and computing on vehicles, cargo units and infrastructure. This layer decides which data exist at all and which decisions can be made locally when the connection to the cloud is weak.",
+  covers:["Trucks and cargo units as sensor platforms","Edge vs. cloud decision making","Battery and energy state monitoring","Connectivity under uncertainty"],
+  scene:"The radio mast, the depot's edge server and the trucks' own sensors."},
+ {id:1,name:"Physical Assets & Energy",q:"What moves, carries and charges?",color:"var(--L1)",dark:true,
+  d:"The physical basis of the network: trucks and their configuration, load units and pallets, chargers and their automation, and the electrification of real operations.",
+  covers:["Electric and autonomous trucks","Modular cargo units and pallets","Charging hardware and automated plug-in","Electrification of local operations"],
+  scene:"Trucks, chargers, the PV roof, the stationary battery and the buildings."},
+ {id:6,side:true,name:"Regulatory",q:"Which rules apply everywhere?",color:"var(--L6)",
+  d:"Laws, regulations and standards set the boundaries for every other layer: what autonomous trucks may do, how long drivers may work, which data may be shared and how charging and load units have to be standardised.",
+  covers:["Approval and operation of autonomous vehicles (e.g. Level 4 rules)","Hours-of-service and driving-time regulations","Data protection, data sharing and cybersecurity requirements","Standards for charging, load units and communication protocols"],
+  scene:"The motorway with its speed limit and every truck on it."}
+];
+const L=id=>LAYERS.find(l=>l.id===id);
+// which scene object groups belong to which layer
+const LAYER_GROUPS={1:["truck","truck3","charger","battery","pv","building","building2","shared","pubcharge","ramp"],2:["mast","edge","truck"],3:["data","cloud","office"],4:["office","ramp","charger","shared","pubcharge","truck3"],5:["shared","truck3","building2","pubcharge","office"],6:["sign","road","truck"]};
+
+/* ===== Theses ===== */
+const THESES_RAW=[
+ {n:1,who:"Jonas Lippert",stake:"OEMs · Fleet operators",iface:"Charging sites and prices → truck design, cost per km",uni:"TUM",title:"Influence of driverless operation on the optimal design of battery electric trucks",at:[32.65,12.5,3.4],layers:[1,5,6],place:"The aerodynamic, cab-less truck on the motorway",
+  q:"Without a driver, which cruising speed, battery size and charging power give the lowest cost per kilometre?",
+  about:"Today, the driver's rest times and wage anchor how an electric truck is designed. Without a driver, time becomes cheap while energy stays expensive. The thesis models speed, battery capacity, charging power and charging strategy and finds the cost-optimal driverless truck for different uses, based on the EU's VECTO mission profiles. The reference is today's electric truck with a driver.",
+  links:[2,3,4],demo:"jonas"},
+ {n:2,who:"Luis Viertlböck",stake:"CPOs · Public sector",iface:"Truck flows, sites, truck data → charging locations and capacities",uni:"TUM",title:"Charging infrastructure for driverless electric trucks",at:[39.4,6.5,4.5],layers:[1,4,5],place:"The external charging site along the motorway",
+  q:"Where do charging sites have to be, and how big, if trucks drive day and night?",
+  about:"Today's charging plans follow the driver: chargers sit where drivers take their breaks. Driverless trucks charge when it suits the battery and the electricity price, around the clock. The thesis asks how this changes the location, size and use of charging sites.",
+  links:[1,8],demo:"luis"},
+ {n:3,who:"Damian Loh Jun Liang",stake:"Depot & hub operators · CPOs · Fleet operators",iface:"Reservations, own tour plans → charge point allocation, power, storage use",uni:"TUM",title:"Shared private charging at logistics depots: optimised depot energy management including third-party vehicles",at:[22.8,12.6,3.4],layers:[1,4,5],place:"Depot A with PV roof, stationary battery and a visiting truck",
+  q:"How should a depot run PV, battery, grid and chargers when outside trucks may charge there too?",
+  about:"Depots already have chargers, a grid connection and often a PV roof. Opening them to third-party trucks could pay for the investment, but it also adds load at the wrong time. The thesis optimises the depot's energy management with visiting vehicles included.",
+  links:[4,2],demo:"damian"},
+ {n:4,who:"Thomas Wallner",stake:"Fleet operators · Depot & hub operators · Grid & energy",iface:"Demand, free slots, flexibility → charger and grid sizing, cost split",uni:"TUM",title:"Sharing charging infrastructure between neighbouring logistics firms: the value of information exchange in the switch to e-trucks",at:[22.5,20.7,2.6],layers:[1,3,5],place:"The shared chargers on the boundary between depot A and depot B",
+  q:"How many chargers do neighbouring firms save by sharing them, and how much more if they also share information?",
+  about:"When neighbouring logistics firms switch to e-trucks, each would build its own chargers. Sharing them saves investment, and telling each other when trucks arrive and how much energy they need could save even more. The thesis puts a number on that value of information.",
+  links:[3,7],demo:"thomas"},
+ {n:5,who:"Theresa Schuller",stake:"Drivers & planners · Fleet operators",iface:"Driver feedback → structured site knowledge (access, docks, unloading)",uni:"TUM",title:"Development of an agent-based LLM system for operational knowledge acquisition and sharing in road freight transportation",at:[18.4,13.3,3.4],layers:[3,4],place:"The loading ramps, where drivers' know-how matters most",
+  q:"How can drivers' local know-how be captured and shared, especially once the driver is gone?",
+  about:"Drivers know things that are written down nowhere: the rear entrance after 6 pm, the ramp that fits the trailer, the night contact who signs. An agent-based system built on large language models collects this knowledge from drivers' notes and shares it with other drivers, dispatchers and, later, autonomous trucks.",
+  links:[6,7],demo:"theresa"},
+ {n:6,who:"Alexandra Oana Panduru",stake:"Fleet operators · Depot & hub operators",iface:"Network status, hub data → decision at edge or in the cloud",uni:"KTH",title:"Adaptive edge–cloud decision orchestration for autonomous freight systems",at:[3.9,25.4,12.3],layers:[2,3,4],place:"The radio tower between trucks, depot and cloud",
+  q:"When should an autonomous truck decide on board, at the depot's edge server or in the cloud?",
+  about:"Autonomous freight needs decisions in milliseconds and a view of the whole fleet at the same time. The thesis studies when decisions should move between truck, edge and cloud, especially with unreliable connectivity or sudden disruptions.",
+  links:[5,1],demo:"placeholder",idea:"'Simulate outage' button: watch decision authority move from cloud to edge to truck."},
+ {n:7,who:"Hesam Ayat",stake:"OEMs · Fleet operators · Freight owners · CPOs · Grid & energy",iface:"Actor interviews → ecosystem map, data and decision matrix",uni:"KTH",title:"Modelling the dynamics of inter-organisational data sharing in electrified road freight: a system dynamics study of drivers, barriers and policy interventions",at:[2.5,12.5,4.2],layers:[3,5,6],place:"The control office, where data from many firms meets",
+  q:"What makes freight companies start, or stop, sharing data with each other, and which policies speed it up?",
+  about:"Many ideas in this project only work if companies share data. The thesis builds a system dynamics model of how data sharing between organisations grows or stalls in electrified road freight, which drivers and barriers matter, and how policy interventions change the path.",
+  links:[4,5],demo:"placeholder",idea:"Policy sliders (e.g. subsidy, common data standard): watch the share of firms that share data grow or stall over the years."},
+ {n:8,who:"Yiqun Cui",stake:"Fleet operators · CPOs",iface:"SOC, ETA, queues → station, charge amount, departure",uni:"KTH",title:"Online charging and speed planning for an electric truck with nonlinear charging and battery degradation",at:[39.2,18.2,3.3],layers:[1,2,4],place:"The second charging site along the motorway",
+  q:"While driving, when should an electric truck charge, for how long, and how fast should it drive in between?",
+  about:"Charging slows down as the battery fills, and fast charging wears the battery. The thesis plans charging stops and driving speed online, during the trip, taking the nonlinear charging curve and battery degradation into account.",
+  links:[1,2],demo:"placeholder",idea:"Slider for the length of a charging stop: watch the nonlinear charging curve, the battery wear and the best speed for the next leg change."},
+ {n:9,who:"Maika Edberg",stake:"Public sector · CPOs · Grid & energy",iface:"Disruption scenarios → robust station locations and capacities",uni:"KTH",title:"Learning-enabled planning for resilient electric freight corridors",tbc:true,at:[3,29.6,0.6],layers:[3,4],place:"The corridor as a whole; exact place in the scene to confirm",
+  q:"Where and how big must charging stations along a corridor be so that freight keeps moving when parts of the network fail?",about:"A failed charging site or a closed road can break an electric freight corridor. The thesis uses learning-enabled planning to find station locations and capacities that stay robust under such disruptions. Working title and text from the Package C overview, to be confirmed by the author.",links:[],demo:"placeholder",idea:"Switch off a charging site and watch which trips still work and where trucks queue."}
+];
+const LINKS_RAW=[[3,4],[1,2],[2,3],[5,3],[6,7],[6,1],[2,8],[1,8]];
+// display order: TUM and KTH alternate (old numbers in new order)
+const ORDER=[5,6,1,8,2,9,3,7,4];
+const NEWN={};ORDER.forEach((o,i)=>NEWN[o]=i+1);
+const THESES=ORDER.map((o,i)=>{const t=THESES_RAW[o-1];return Object.assign({},t,{n:i+1,links:t.links.map(k=>NEWN[k])})});
+const LINKS=LINKS_RAW.map(([a,b])=>[NEWN[a],NEWN[b]]);
+
+/* ===== Isometric scene (detailed illustration) ===== */
+const S=15,CO=Math.cos(Math.PI/6),SI=Math.sin(Math.PI/6);
+const P=(x,y,z)=>[(x-y)*CO*S,(x+y)*SI*S-z*S];
+const pts=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f))));return "#"+c.map(v=>v.toString(16).padStart(2,"0")).join("")};
+const items=[];
+const add=(k,g,svg)=>items.push({k,g,svg});
+const poly=(a,fill,extra="")=>`<polygon points="${pts(a)}" fill="${fill}" ${extra}/>`;
+const sg=(a,b,st)=>{const A=P(...a),B=P(...b);return `<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" ${st}/>`};
+// faces on a plane x=const (visible right face) and y=const (visible left face)
+const fX=(x,y0,y1,z0,z1,f,e="")=>poly([P(x,y0,z0),P(x,y1,z0),P(x,y1,z1),P(x,y0,z1)],f,e);
+const fY=(y,x0,x1,z0,z1,f,e="")=>poly([P(x0,y,z0),P(x1,y,z0),P(x1,y,z1),P(x0,y,z1)],f,e);
+const ringX=(x,yc,zc,r)=>pts([...Array(14)].map((_,i)=>{const t=i/14*2*Math.PI;return P(x,yc+r*Math.cos(t),zc+r*Math.sin(t))}));
+const ringY=(y,xc,zc,r)=>pts([...Array(14)].map((_,i)=>{const t=i/14*2*Math.PI;return P(xc+r*Math.cos(t),y,zc+r*Math.sin(t))}));
+// soft shadow cast to +x/+y (light from the upper left)
+function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}for(const q of p.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+function shadow(x,y,w,d,h,g){if(h<0.3)return;const sx=0.55*h,sy=0.2*h;const c=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]];const a=c.map(([u,v])=>P(u,v,0)).concat(c.map(([u,v])=>P(u+sx,v+sy,0)));add(-800,g,()=>`<polygon points="${pts(hull(a))}" fill="#0b2030" opacity=".16"/>`)}
+function box(x,y,z,w,d,h,col,g,opt={}){if(!opt.noShadow&&z<0.5)shadow(x,y,w,d,h+z,g);add(x+y+z*0.01+(opt.bias||0),g,()=>{
+  const top=[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],right=[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],left=[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const st='stroke="#ffffff" stroke-opacity=".5" stroke-width=".5" stroke-linejoin="round"';
+  return poly(right,opt.right||shade(col,.84),st)+poly(left,opt.left||shade(col,.7),st)+poly(top,opt.top||col,st)+(opt.decor?opt.decor():"")})}
+function flat(x,y,w,d,col,g,z=0,extra=""){add(-1000+z,g,()=>poly([P(x,y,z),P(x+w,y,z),P(x+w,y+d,z),P(x,y+d,z)],col,extra))}
+function line(a,b,style,g){add(-500,g,()=>sg(a,b,style))}
+function label(x,y,z,t){add(9999,"label",()=>{const [sx,sy]=P(x,y,z);return `<text class="lbl" x="${sx}" y="${sy}" text-anchor="middle">${t}</text>`})}
+function prism(x,w,prof,col,g,key,extra){add(key,g,()=>{let s=`<polygon points="${pts(prof.map(p=>P(x+w,p[0],p[1])))}" fill="${shade(col,.82)}" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/>`;
+  for(let i=0;i<prof.length;i++){const a=prof[i],b=prof[(i+1)%prof.length],dy=b[0]-a[0],dz=b[1]-a[1];const ny=dz,nz=-dy;
+    if(ny>0.001||nz>0.001){const f=nz>ny?1:.72;s+=poly([P(x,a[0],a[1]),P(x+w,a[0],a[1]),P(x+w,b[0],b[1]),P(x,b[0],b[1])],shade(col,f),'stroke="#fff" stroke-opacity=".5" stroke-width=".5"')}}
+  return s+(extra?extra():"")})}
+const wheelsX=(x,ys)=>ys.map(yc=>`<polygon points="${ringX(x,yc,0.3,0.3)}" fill="#1c2329"/><polygon points="${ringX(x+0.01,yc,0.3,0.14)}" fill="#8a949c"/>`).join("");
+const wheelsY=(y,xs)=>xs.map(xc=>`<polygon points="${ringY(y,xc,0.3,0.3)}" fill="#1c2329"/><polygon points="${ringY(y+0.01,xc,0.3,0.14)}" fill="#8a949c"/>`).join("");
+// semi-trailer heading +y (side x+w visible) with optional cab-less aerodynamic tractor
+function trailerY(x,y,len,col,g,opt={}){const w=1.3;
+  box(x,y,0.55,w,len,2.1,col,g,{bias:opt.bias||2,decor:()=>wheelsX(x+w,[y+0.5,y+1.2,y+1.9])+(opt.logo?fX(x+w+0.001,y+1.2,y+len-1.2,1.3,2.1,opt.logo,'opacity=".9"'):"")});
+  if(opt.tractor){const y0=y+len+0.1;prism(x,w,[[y0,0.3],[y0+1.6,0.3],[y0+1.6,0.6],[y0+1.05,1.55],[y0,1.85]],opt.tractor,g,x+y0+(opt.bias||2)+0.3,()=>wheelsX(x+w+0.01,[y0+0.4,y0+1.25])+(opt.stripe?sg([x+w+0.02,y0+0.1,1.0],[x+w+0.02,y0+1.45,0.85],`stroke="${opt.stripe}" stroke-width="3"`):""));shadow(x,y0,w,1.6,1.8,g)}}
+// semi-trailer docked along x (side y+d visible), rear at x0 against the hall
+function trailerX(x0,y,len,col,g){box(x0,y,0.55,len,1.3,2.1,col,g,{decor:()=>wheelsY(y+1.3,[x0+len-0.6,x0+len-1.3,x0+len-2.0])+`<polygon points="${pts([P(x0+len,y,1.4),P(x0+len,y+1.3,1.4),P(x0+len,y+1.3,0.55),P(x0+len,y,0.55)])}" fill="#59636b"/>`})}
+function charger(x,y,g,col="#0F766E"){box(x,y,0,.7,.7,1.7,col,g,{decor:()=>fX(x+.701,y+.12,y+.58,1.0,1.45,"#0b1d26")+fX(x+.702,y+.18,y+.52,1.08,1.37,"#5fe0d0",'opacity=".8"')+fX(x+.701,y+.08,y+.62,1.62,1.7,"#e9f3f2")})}
+function tree(x,y,r=0.9){shadow(x-0.3,y-0.3,0.6,0.6,2.2,"base");add(x+y+0.5,"base",()=>{const t=P(x,y,0),c=P(x,y,1.2+r);return `<line x1="${t[0]}" y1="${t[1]}" x2="${t[0]}" y2="${c[1]+r*S*.4}" stroke="#6b4f35" stroke-width="3"/><circle cx="${c[0]}" cy="${c[1]}" r="${r*S}" fill="url(#gTree)"/>`})}
+function lamp(x,y,g="base"){add(x+y+0.4,g,()=>{const a=P(x,y,0),b=P(x,y,3.2),c=P(x+0.5,y,3.2);return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#56616b" stroke-width="1.6"/><line x1="${b[0]}" y1="${b[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#56616b" stroke-width="1.6"/><circle cx="${c[0]}" cy="${c[1]+1.5}" r="2.2" fill="#fff6c8"/>`})}
+// boom barrier: post at (x,y), arm along +y over length L
+function barrier(x,y,L,g){box(x-0.15,y-0.15,0,0.3,0.3,1.1,"#e6e9ec",g,{bias:0.2});add(x+y+L+0.6,g,()=>{let s="";const n=8;for(let i=0;i<n;i++)s+=sg([x,y+L*i/n,1.0],[x,y+L*(i+1)/n,1.0],`stroke="${i%2?"#ffffff":"#d62828"}" stroke-width="3.4" stroke-linecap="butt"`);return sg([x,y,1.0],[x,y+L,1.0],'stroke="#0b2030" stroke-opacity=".25" stroke-width="5"')+s})}
+function fenceLine(a,b,g="base"){add(-400,g,()=>{let s=sg([a[0],a[1],0.75],[b[0],b[1],0.75],'stroke="#7d8a94" stroke-width="1"')+sg([a[0],a[1],0.35],[b[0],b[1],0.35],'stroke="#7d8a94" stroke-width=".6"');const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<=L;t+=1.2){const u=a[0]+(b[0]-a[0])*t/L,v=a[1]+(b[1]-a[1])*t/L;s+=sg([u,v,0],[u,v,0.8],'stroke="#7d8a94" stroke-width="1.1"')}return s})}
+// lattice radio tower with antenna panels
+function tower(cx,cy,H,g){shadow(cx-0.6,cy-0.6,1.2,1.2,H*0.5,g);add(cx+cy+0.8,g,()=>{const b=0.7,t=0.18,L=(z)=>b+(t-b)*z/H;let s="";const corner=(z,sx,sy)=>[cx+sx*L(z),cy+sy*L(z),z];
+  const C=[[-1,-1],[1,-1],[1,1],[-1,1]],st='stroke="#56616b" stroke-width="1.3"',th='stroke="#7b868f" stroke-width=".7"';
+  C.forEach(([a,c])=>s+=sg(corner(0,a,c),corner(H,a,c),st));
+  for(let z=0;z<H-0.5;z+=1.3){const z2=Math.min(H,z+1.3);
+    [[1,-1,1,1],[-1,1,1,1]].forEach(([a1,c1,a2,c2])=>{s+=sg(corner(z,a1,c1),corner(z2,a2,c2),th)+sg(corner(z,a2,c2),corner(z2,a1,c1),th)});
+    C.forEach(([a,c],i)=>{const [a2,c2]=C[(i+1)%4];s+=sg(corner(z2,a,c),corner(z2,a2,c2),th)})}
+  [[0.35,0],[-0.1,0.35],[0,-0.35]].forEach(([dx,dy])=>{const p0=[cx+dx,cy+dy];s+=poly([P(p0[0],p0[1],H-1.6),P(p0[0]+.18,p0[1]+.05,H-1.6),P(p0[0]+.18,p0[1]+.05,H-0.3),P(p0[0],p0[1],H-0.3)],"#f2f4f5",'stroke="#9aa5ad" stroke-width=".5"')});
+  const tp=P(cx,cy,H+1.2),tb=P(cx,cy,H);s+=`<line x1="${tb[0]}" y1="${tb[1]}" x2="${tp[0]}" y2="${tp[1]}" stroke="#56616b" stroke-width="1.2"/><circle cx="${tp[0]}" cy="${tp[1]}" r="2.6" fill="#ff3b30"/>`;return s})}
+
+// ---------- ground ----------
+flat(0,0,43,31.5,"url(#gGrass)","base");
+flat(31,0,5,31.5,"url(#gAsph)","road");
+flat(30.6,0,0.4,31.5,"#c7ccd0","road",.005);flat(36,0,0.4,31.5,"#c7ccd0","road",.005);
+for(let y=0.5;y<31;y+=2.6) flat(33.42,y,.16,1.4,"#ffffff","road",.01);
+flat(31.25,0,.08,31.5,"#ffffff","road",.01);flat(35.65,0,.08,31.5,"#ffffff","road",.01);
+// yards
+flat(5,7,23,13,"url(#gYard)","base",.01);
+flat(5,21.5,23,8,"url(#gYard)","base",.01);
+flat(18.5,19.6,8,2.2,"#9fd0c8","shared",.015);
+for(let i=0;i<6;i++) flat(19+i*1.5,19.75,.06,1.9,"#ffffff","shared",.02);
+flat(27,9,4,2,"url(#gAsph)","base",.01);flat(27,24,4,2,"url(#gAsph)","base",.01);
+for(let i=0;i<5;i++) flat(19.5,7.9+i*2.4,5.1,.06,"#ffffff","base",.02);   // truck bays
+for(let i=0;i<5;i++) flat(18.5,22.6+i*1.9,3.2,.06,"#ffffff","base",.02);
+// external charging sites
+flat(36.5,2,5.2,10,"url(#gAsph)","pubcharge",.01);
+flat(36.8,15.8,4.8,5.4,"url(#gAsph)","pubcharge",.01);
+for(let i=0;i<4;i++) flat(36.9,2.6+i*2.8,4.6,.06,"#ffffff","pubcharge",.02);
+flat(0,28.5,7,3,"#cfdcc8","base",.01);
+// fences and gates
+fenceLine([5,6.8],[27,6.8]);fenceLine([4.8,7],[4.8,29.6]);fenceLine([28.2,11.2],[28.2,23.8]);fenceLine([28.2,6.8],[28.2,8.8]);fenceLine([28.2,26.2],[28.2,29.6]);
+// trees and lamps
+[[1.5,2.5],[3.2,1.2],[1.2,5.5],[29.5,2],[28.8,4.6],[42.2,14],[42.3,23.5],[42.2,28.5],[38.5,29.8],[29.6,30.4],[1.2,18],[1.4,21.5],[10,30.6],[14,30.7]].forEach(([x,y])=>tree(x,y,0.85));
+lamp(12.5,20.3);lamp(26.8,14.5);lamp(26.8,27);lamp(37,13.2,"pubcharge");
+
+// ---------- depot A: hall with dock doors, PV roof ----------
+box(6,9,0,12,10,4.2,"#b7d3dc","building",{top:"#dce9ee",right:"#c9dbe1",left:"#98b6c1",decor:()=>{let s="";
+  for(let i=0;i<4;i++){const y0=10+i*2.3;s+=fX(18.001,y0-0.1,y0+1.7,0.1,2.9,"#2d3a44")+fX(18.002,y0,y0+1.6,0.2,2.75,"#7f8f99")+fX(18.003,y0+0.1,y0+1.5,0.25,2.65,"#a9b6be");
+    for(let k=0;k<6;k++)s+=sg([18.004,y0+0.1,0.45+k*0.38],[18.004,y0+1.5,0.45+k*0.38],'stroke="#8d9aa2" stroke-width=".5"');
+    s+=fX(18.004,y0-0.05,y0+0.08,0.4,0.9,"#f2c230")+fX(18.004,y0+1.52,y0+1.65,0.4,0.9,"#f2c230")}
+  for(let x=6.4;x<17.6;x+=1.4)s+=fY(19.001,x,x+0.9,3.0,3.6,"#5d7b88")+fY(19.002,x+0.05,x+0.85,3.05,3.55,"#9fc4d4");
+  s+=fY(19.002,7,9,0,2.2,"#5d6a72")+fY(19.003,7.1,8.9,0,2.1,"#9aa5ad");
+  s+=`<polygon points="${pts([P(6,9,4.2),P(18,9,4.2),P(18,19,4.2),P(6,19,4.2)])}" fill="none" stroke="#86a6b3" stroke-width="2"/>`;
+  for(let i=0;i<3;i++){const x0=6.8+i*3.7;s+=poly([P(x0,10,4.25),P(x0+3.1,10,4.25),P(x0+3.1,18,4.25),P(x0,18,4.25)],"url(#gPV)",'stroke="#cfe0ea" stroke-width=".6"');
+    for(let k=1;k<8;k++)s+=sg([x0,10+k,4.26],[x0+3.1,10+k,4.26],'stroke="#9fb8c8" stroke-width=".4"');for(let k=1;k<3;k++)s+=sg([x0+k*1.03,10,4.26],[x0+k*1.03,18,4.26],'stroke="#9fb8c8" stroke-width=".4"')}
+  return s}});
+// dock canopy strip
+box(18,9.5,2.95,0.9,9.3,0.15,"#d5dde2","ramp",{bias:0.5,noShadow:true});
+// docked trailers (Theresa's ramps)
+trailerX(18.3,10.15,5.4,"#ffffff","ramp");trailerX(18.3,14.75,5.4,"#e9edf0","ramp");
+// battery storage container and edge server cabinet
+box(21,16.6,0,3.2,1.4,1.5,"#F2A541","battery",{decor:()=>{let s="";for(let x=21.2;x<24.1;x+=0.35)s+=sg([x,18.001,0.1],[x,18.001,1.4],'stroke="#c47d1d" stroke-width=".6"');return s+fY(18.002,23.2,23.9,0.6,1.1,"#ffffff")}});
+box(19.6,18.3,0,.9,.9,1.3,"#2A8C8C","edge",{decor:()=>fX(19.501+1,18.4,19.1,0.2,1.2,"#1d5f62")+fX(20.502,18.45,19.05,0.9,1.05,"#7ff0e0")});
+// depot A chargers + own trucks at the chargers
+for(let i=0;i<4;i++) charger(25,8.2+i*2.4,"charger");
+box(20.6,8.1,0.55,4.2,1.3,2.1,"#ffffff","truck",{decor:()=>wheelsY(9.4,[21.2,21.9,24.0])});
+// office / control building with gate and barrier
+box(0.5,10,0,4,5,3.6,"#1D6273","office",{top:"#3a8597",decor:()=>{let s="";for(let z=0.6;z<3.4;z+=1.0){for(let y=10.3;y<14.8;y+=0.8)s+=fX(4.501,y,y+0.55,z,z+0.6,"#bfe3ea",'opacity=".85"');for(let x=0.8;x<4.4;x+=0.8)s+=fY(15.001,x,x+0.55,z,z+0.6,"#a9d6df",'opacity=".85"')}return s}});
+box(28.5,7.3,0,1.2,1.2,1.6,"#e8edf0","base",{top:"#1D6273",decor:()=>fX(29.701,7.5,8.3,0.7,1.35,"#9fd3e0")+fY(8.501,28.7,29.5,0.7,1.35,"#9fd3e0")});
+barrier(28.6,8.9,2.1,"base");barrier(28.6,23.9,2.1,"base");
+// visiting truck (third party) waiting at the gate
+box(20.6,12.9,0.55,4.2,1.3,2.1,"#9BC53D","truck3",{decor:()=>wheelsY(14.2,[21.2,21.9,24.0])+fY(14.201,21.2,24.2,1.3,2.3,"#7aa52b")});
+// ---------- depot B (neighbour) ----------
+box(6,22.5,0,10,6,3.4,"#c9dde3","building2",{top:"#e3eef1",decor:()=>{let s="";for(let i=0;i<3;i++){const y0=23.2+i*1.8;s+=fX(16.001,y0,y0+1.3,0.1,2.4,"#2d3a44")+fX(16.002,y0+0.08,y0+1.22,0.2,2.3,"#a9b6be")}for(let x=6.4;x<15.6;x+=1.4)s+=fY(28.501,x,x+0.9,2.4,2.9,"#9fc4d4");return s}});
+trailerX(16.3,23.25,4.8,"#ffffff","building2");trailerX(16.3,26.85,4.8,"#e9edf0","building2");
+// shared chargers on the boundary
+for(let i=0;i<5;i++) charger(19.2+i*1.5,20.3,"shared","#153E5C");
+// ---------- radio tower and cloud ----------
+tower(3.9,25.4,10,"mast");
+add(9000,"cloud",()=>{const [sx,sy]=P(9,22,16.5);return `<g opacity=".97"><ellipse cx="${sx}" cy="${sy}" rx="40" ry="15" fill="#fff" stroke="#8FD3C3"/><ellipse cx="${sx-19}" cy="${sy-9}" rx="19" ry="13" fill="#fff" stroke="#8FD3C3"/><ellipse cx="${sx+12}" cy="${sy-13}" rx="21" ry="15" fill="#fff"/></g>`});
+const DL='stroke="#2A8C8C" stroke-width="1.6" stroke-dasharray="4 3"';
+line([3.9,25.4,9.6],[9,22,16.5],DL,"data");line([3.9,25.4,9.6],[2.5,12.5,3.7],DL,"data");line([3.9,25.4,9.6],[20,18.7,1.3],DL,"data");line([3.9,25.4,9.6],[32.6,13,2.6],DL,"data");line([3.9,25.4,9.6],[39.9,6,2.6],DL,"data");
+// ---------- motorway: Jonas's aerodynamic driverless truck + traffic ----------
+trailerY(32.0,8.0,5,"#ffffff","truck",{tractor:"#e6f4f1",stripe:"#F06A28",logo:"#e6f4f1"});
+trailerY(34.4,19.5,5,"#f3f5f7","truck",{tractor:"#dfe5e9"});
+// speed limit sign (regulation)
+box(30.35,17.55,0,.12,.12,2.4,"#56616b","sign",{noShadow:true});
+add(30.4+17.6+5,"sign",()=>{const [sx,sy]=P(30.4,17.6,2.9);return `<circle cx="${sx}" cy="${sy}" r="9" fill="#fff" stroke="#d62828" stroke-width="3"/><text x="${sx}" y="${sy+3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#111">80</text>`});
+// ---------- external charging site (Luis): chargers, truck charging, canopy on pillars ----------
+for(let i=0;i<3;i++) charger(37.3,3.1+i*2.8,"pubcharge");
+trailerY(38.6,2.3,4.3,"#ffffff","truck",{tractor:"#d7efec",bias:0});
+[[37,2.5],[41.2,2.5],[37,11.4],[41.2,11.4]].forEach(([x,y])=>box(x,y,0,.16,.16,3.6,"#c3ccd2","pubcharge",{noShadow:true,bias:-0.5}));
+box(36.8,2.3,3.6,4.8,9.4,.3,"#e9eef1","pubcharge",{bias:40,noShadow:true,decor:()=>fX(41.601,2.3,11.7,3.6,3.9,"#0F766E")});
+// second charging site (Yiqun)
+for(let i=0;i<2;i++) charger(37.4,16.6+i*2.5,"pubcharge");
+box(38.6,16.3,0.55,1.3,4.0,2.1,"#f3f5f7","truck",{decor:()=>wheelsX(39.9,[16.8,17.5,18.2])});
+// labels
+label(12,14,5.8,"Depot A");label(11,25.5,4.6,"Depot B (neighbour)");label(44.2,7.5,0.5,"External charging");label(2.6,8.6,4.3,"Control office");label(0.6,27,12.8,"Radio tower");label(30.2,6.6,2.4,"Gate");label(27.6,22.9,0,"Shared chargers");
+
+/* ===== draw scene ===== */
+const svg=$("#scene");
+items.sort((a,b)=>a.k-b.k);
+let html='<defs><linearGradient id="gGrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f0e1"/><stop offset="1" stop-color="#cbdfc6"/></linearGradient><linearGradient id="gAsph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#97a1a8"/><stop offset="1" stop-color="#7d8890"/></linearGradient><linearGradient id="gYard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dee1"/><stop offset="1" stop-color="#c4cbd0"/></linearGradient><linearGradient id="gPV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5f82"/><stop offset="1" stop-color="#13324a"/></linearGradient><radialGradient id="gTree" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#9ccc8f"/><stop offset="1" stop-color="#4c8548"/></radialGradient></defs>'+items.map(i=>`<g class="o" data-g="${i.g}">${i.svg()}</g>`).join("");
+html+='<g id="links" style="display:none">'+LINKS.map(([a,b])=>{const A=P(...THESES[a-1].at),B=P(...THESES[b-1].at);return `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#F06A28" stroke-width="2.5" stroke-dasharray="6 4" opacity=".85"/>`}).join("")+"</g>";
+THESES.forEach(t=>{const [sx,sy]=P(...t.at);html+=`<g class="hs${t.open?" open":""}" data-n="${t.n}" tabindex="0" role="button" aria-label="Thesis ${t.n}: ${esc(t.title)}">${t.open?"":`<circle class="pulse" cx="${sx}" cy="${sy}" r="13"/>`}<circle class="dot" cx="${sx}" cy="${sy}" r="13"/><text x="${sx}" y="${sy}">${t.open?"+":t.n}</text></g>`});
+svg.innerHTML=html;
+{const bb=svg.getBBox();svg.setAttribute("viewBox",`${bb.x-16} ${bb.y-16} ${bb.width+32} ${bb.height+32}`);}
+
+/* ===== explorer interaction ===== */
+const panel=$("#panel");
+const chipFor=id=>{const l=L(id);return `<span class="chip" style="background:${l.color};${l.dark?"color:#0F2233":""}">L${id} ${esc(l.name)}</span>`};
+const ANY_INTRO=`<div class="tag">How to explore</div><h3>Tap a number in the scene</h3><p>Each number is one thesis, placed where it happens: in the depot, at the chargers, on the motorway or at the radio mast.</p><p>Pick a layer to light up everything that belongs to it.</p><div class="tlist">${THESES.map(t=>`<button data-go="${t.n}"><b>${t.open?"+":t.n}</b>${esc(t.open?t.who+" (topic to follow)":t.title.split(":")[0])}</button>`).join("")}</div>`;
+function setActiveLayer(id){
+  document.querySelectorAll(".lbtn").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.id===id)));
+  const gs=id?LAYER_GROUPS[id]:null;
+  document.querySelectorAll("#scene .o").forEach(o=>{const g=o.dataset.g;const keep=!gs||g==="base"||g==="label"||gs.includes(g);o.classList.toggle("dim",!keep);o.classList.toggle("lit",!!gs&&gs.includes(g))});
+  document.querySelectorAll("#scene .hs").forEach(h=>{const t=THESES[+h.dataset.n-1];h.classList.toggle("dim",!!id&&!t.layers.includes(id))});
+}
+function showLayer(id){
+  setActiveLayer(id);
+  document.querySelectorAll(".hs").forEach(h=>h.classList.remove("active"));
+  if(!id){panel.innerHTML=ANY_INTRO;return}
+  const l=L(id),ts=THESES.filter(t=>t.layers.includes(id));
+  panel.innerHTML=`<div class="tag">Layer ${id}</div><h3>${esc(l.name)}</h3><p><i>${esc(l.q)}</i></p><p>${esc(l.d)}</p><p class="hint">Highlighted in the scene: ${esc(l.scene)}</p><div class="tlist">${ts.map(t=>`<button data-go="${t.n}"><b>${t.n}</b>${esc(t.title.split(":")[0])}</button>`).join("")||'<span class="hint">No thesis assigned yet.</span>'}</div>`;
+}
+function showThesis(n){
+  const t=THESES[n-1];
+  document.querySelectorAll(".hs").forEach(h=>h.classList.toggle("active",+h.dataset.n===n));
+  panel.innerHTML=`<div class="tag">Thesis ${n} of 9 · ${esc(t.uni)}</div><h3>${esc(t.title)}</h3><div class="who">${esc(t.who)}</div>
+   <div class="chips">${t.layers.map(chipFor).join("")||'<span class="hint">Layers to be assigned</span>'}</div>
+   <p><b>Key question:</b> ${esc(t.q)}</p><p class="hint">In the scene: ${esc(t.place)}</p>
+   <a class="btn primary" href="#thesis-${n}">Open thesis page →</a>`;
+}
+panel.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showThesis(+b.dataset.go)});
+document.querySelectorAll(".hs").forEach(h=>{const go=()=>showThesis(+h.dataset.n);h.addEventListener("click",go);h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+const col=$("#layerCol");
+{const b=document.createElement("button");b.className="lbtn all";b.dataset.id="0";b.setAttribute("aria-pressed","true");b.innerHTML="<b>All</b><span>Show everything</span>";b.onclick=()=>showLayer(0);col.appendChild(b);}
+LAYERS.forEach(l=>{const b=document.createElement("button");b.className="lbtn";b.dataset.id=l.id;b.setAttribute("aria-pressed","false");b.title=l.name;
+  b.innerHTML=`<b style="background:${l.color};${l.dark?"color:#0F2233":""}">L${l.id}</b><span>${esc(l.name)}</span>`;b.onclick=()=>showLayer(l.id);col.appendChild(b)});
+$("#linkBtn").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",String(on));$("#links").style.display=on?"":"none"};
+showLayer(0);
+
+/* ===== Find your role (6 personas from Package A) ===== */
+const ROLES=[
+ {k:"transport",gap:"Which truck, charging plan and shared depot give the lowest cost per tonne-kilometre once the driver is no longer the limit? Nobody can answer this for a real fleet yet.",start:4,icon:'<path d="M2 16V7h11v9M13 10h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/>',name:"Transport",who:"Carriers and fleet operators (large and SME), depot and hub operators",brings:"Trucks, tours, depots",gains:"Lower cost per km, better-used assets, new revenue",groups:["truck","building","building2","ramp","charger","truck3"],theses:["Theresa","Jonas","Yiqun","Damian","Thomas","Alexandra"]},
+ {k:"oem",gap:"Trucks are still designed around a driver and today's charging network. How the best design changes for driverless operation and shared charging is open.",start:1,icon:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',name:"OEMs",who:"Truck makers (TRATON, MAN, Scania); battery, sensor and autonomy suppliers",brings:"Electric and autonomous trucks, vehicle data",gains:"Products that fit real operations, new services",groups:["truck","edge"],theses:["Jonas","Yiqun","Alexandra"]},
+ {k:"energy",gap:"Where, how big and for whom should charging be built when trucks charge day and night, and private depots open their chargers to others?",start:1,icon:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',name:"Charging & Energy",who:"Charge point and rest-area operators, utilities, grid operators, PV and storage",brings:"Chargers, power, grid capacity",gains:"Higher utilisation, plannable load, less grid expansion",groups:["charger","shared","pubcharge","pv","battery","truck3"],theses:["Luis","Damian","Thomas","Yiqun"]},
+ {k:"data",gap:"The data to coordinate trucks, chargers and hubs exists, but in silos. Who shares what, where it is processed and why companies would do it is unclear.",start:3,icon:'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',name:"Data & Digital",who:"Telematics, fleet-management and platform providers",brings:"Data exchange, booking and planning tools",gains:"New data-driven services",groups:["data","cloud","office","mast","edge"],theses:["Theresa","Alexandra","Hesam","Thomas"]},
+ {k:"public",gap:"Rules for driverless, electric freight are just emerging, and none of the nine theses looks at regulation directly. Which rules unlock the system?",start:6,icon:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>',name:"Public sector",who:"EU and national regulators, Autobahn GmbH, toll operators, municipalities",brings:"Rules, funding, public infrastructure",gains:"Climate targets reached with less public money",groups:["road","sign","pubcharge"],theses:["Luis","Hesam","Jonas"]},
+ {k:"society",gap:"How electric, automated freight changes jobs, energy use and life along the corridors is rarely looked at as one system.",start:6,icon:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5M14 15.2c.9-.5 1.9-.7 3-.7 2.4 0 4.2 1.8 4.6 5.5"/>',name:"Society",who:"Drivers, residents along freight corridors",brings:"Acceptance",gains:"Cleaner air, safer roads, good jobs",groups:["road","truck","ramp"],theses:["Jonas","Theresa","Luis"]}
+];
+const byFirst=f=>THESES.find(t=>t.who.split(" ")[0]===f);
+function showRole(k){
+  document.querySelectorAll(".rbtn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
+  document.querySelectorAll(".lbtn").forEach(b=>b.setAttribute("aria-pressed","false"));
+  const r=ROLES.find(x=>x.k===k),ns=r.theses.map(f=>byFirst(f).n);
+  document.querySelectorAll("#scene .o").forEach(o=>{const g=o.dataset.g;const keep=g==="base"||g==="label"||r.groups.includes(g);o.classList.toggle("dim",!keep);o.classList.toggle("lit",r.groups.includes(g))});
+  document.querySelectorAll("#scene .hs").forEach(h=>h.classList.toggle("dim",!ns.includes(+h.dataset.n)));
+  panel.innerHTML=`<div class="tag">Your role</div><h3>${esc(r.name)}</h3><p class="hint">${esc(r.who)}</p><p><b>You bring:</b> ${esc(r.brings)}</p><p><b>You gain:</b> ${esc(r.gains)}</p><p style="margin-top:10px"><b>Theses that involve you:</b></p><div class="tlist">${ns.sort((a,b)=>a-b).map(n=>{const t=THESES[n-1];return `<button data-go="${n}"><b>${n}</b>${esc(t.title.split(":")[0])}</button>`}).join("")}</div>`;
+}
+let ROLE=null;
+const gapBox=$("#gapBox"),GAP_INTRO=`<div class="gk">Six perspectives from Package A</div><p>Point at a role to see the research gap it faces. Pick one to start the journey where it matters most to you.</p>`;
+function showGap(r){if(!r&&ROLE)r=ROLES.find(x=>x.k===ROLE);gapBox.innerHTML=r?`<div class="gk">Research gap · ${esc(r.name)}<span class="draft">draft text</span></div><p>${esc(r.gap)}</p>`:GAP_INTRO}
+function pickRole(k,go){
+  ROLE=k;const r=ROLES.find(x=>x.k===k);
+  document.querySelectorAll(".pbtn").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
+  const pill=$("#rolePill");pill.innerHTML=`Perspective: <b>${esc(r.name)}</b> <button aria-label="Clear perspective">×</button>`;pill.classList.add("on");
+  pill.querySelector("button").onclick=()=>clearRole();
+  showGap(r);showRole(k);markJourney();
+  if(go){land();const el=document.querySelector(`.jstep[data-l="${r.start}"]`);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function clearRole(){ROLE=null;document.querySelectorAll(".pbtn").forEach(b=>b.setAttribute("aria-pressed","false"));$("#rolePill").classList.remove("on");showGap(null);showLayer(0);markJourney()}
+ROLES.forEach(r=>{const b=document.createElement("button");b.className="pbtn";b.dataset.k=r.k;b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${r.icon}</svg><span>${esc(r.name)}</span>`;
+  b.onmouseenter=()=>showGap(r);b.onfocus=()=>showGap(r);b.onmouseleave=()=>showGap(null);b.onblur=()=>showGap(null);
+  b.onclick=()=>pickRole(r.k,true);$("#personas").appendChild(b)});
+showGap(null);
+
+/* ===== Thesis overview, pages and team ===== */
+$("#tgrid").innerHTML=THESES.map(t=>`<a class="tcard${t.open?" open":""}" href="#thesis-${t.n}"><span class="n">${t.open?"+":t.n}</span><span>${esc(t.who)} · ${t.uni}</span><h4>${esc(t.title)}${t.tbc?'<span class="tbc">to confirm</span>':""}</h4><div class="chips">${t.layers.map(chipFor).join("")}</div></a>`).join("");
+$("#thesisPages").innerHTML=THESES.map(t=>`<article class="thesis" id="thesis-${t.n}">
+  <div class="th-head"><div>
+    <div class="num">Thesis ${t.n} of 9 · ${t.uni}</div><h3>${esc(t.title)}${t.tbc?'<span class="tbc">working title, to confirm</span>':""}</h3><div class="who">${esc(t.who)}</div>
+    <div class="kq"><b>Key question:</b> ${esc(t.q)}</div><p>${esc(t.about)}</p>
+    <div class="facts"><div><b>Main stakeholders</b>${esc(t.stake)}</div><div><b>Interface: needs → delivers</b>${esc(t.iface)}</div></div></div>
+    <div class="meta"><div><b>Layers</b><div class="chips">${t.layers.map(chipFor).join("")||"to be assigned"}</div></div>
+      <div><b>In the depot scene</b>${esc(t.place)} · <a data-scene="${t.n}">show me</a></div>
+      <div><b>Connected to</b>${t.links.map(k=>`<a href="#thesis-${k}">${k} ${esc(THESES[k-1].who.split(" ")[0])}</a>`).join(" · ")||"to follow"}</div></div>
+  </div>
+  <div class="demo" id="demo-${t.n}"></div>
+  <a class="back" href="#theses">← All theses</a></article>`).join("");
+document.querySelectorAll("[data-scene]").forEach(a=>a.onclick=()=>{const n=+a.dataset.scene;location.hash="#explore";setTimeout(()=>{showLayer(0);showThesis(n)},50)});
+const AV=["#0F766E","#1D6273","#2A8C8C","#153E5C","#F06A28","#4FB0A5","#5b6b78","#0B5752","#3b3f46"];
+$("#teamGrid").innerHTML=THESES.map((t,i)=>`<div class="member"><div class="avatar" style="background:${AV[i]}">${t.who.split(" ").map(w=>w[0]).slice(0,2).join("")}</div><div><b>${esc(t.who)}</b><span>${t.uni==="TUM"?"Technical University of Munich":"KTH Royal Institute of Technology"} · <a href="#thesis-${t.n}">Thesis ${t.n}</a></span></div></div>`).join("");
+
+
+/* ===== Truck journey: one cargo box per layer ===== */
+const JL=[1,2,3,4,5,6];
+const JTXT={1:"Electric trucks, chargers, depots, PV and batteries. The hardware exists, but it is planned for a driver and for one company at a time.",
+2:"Sensors on trucks, chargers and cargo, and computing at the edge. Only what is measured can be shared, and some decisions must be taken on the spot.",
+3:"Arrival times, free charging slots, site knowledge. Information has to flow between companies that usually do not talk to each other.",
+4:"Dispatching, charging schedules and hub decisions. With shared data, operations can be planned across fleets, depots and chargers.",
+5:"Who pays, who earns, who shares? Shared chargers and data only happen if everyone involved gains from them.",
+6:"Rules for driverless trucks, driving times, data protection and charging standards frame every other layer."};
+const L6NOTE="No thesis focuses on regulation yet. Several touch it, and the website should say so.";
+const sv=$("#truckSvg");
+{let s=`<line x1="0" y1="214" x2="640" y2="214" stroke="#c9d4da" stroke-width="2"/><line x1="0" y1="232" x2="640" y2="232" stroke="#dfe6ea" stroke-width="2" stroke-dasharray="18 14"/><g id="truckG">`;
+ // trailer
+ s+=`<rect x="40" y="40" width="400" height="150" rx="6" fill="#fff" stroke="#9aa9b3" stroke-width="2"/>`;
+ JL.forEach((l,i)=>{const col=i%3,row=1-Math.floor(i/3);const x=52+col*128,y=52+row*66;
+   s+=`<g class="slot off" data-l="${l}"><rect x="${x}" y="${y}" width="120" height="58" rx="4" fill="none" stroke="#dfe6ea" stroke-dasharray="5 4"/><rect class="fill" x="${x}" y="${y}" width="120" height="58" rx="4" fill="${L(l).color.replace("var(--L"+l+")",getComputedStyle(document.documentElement).getPropertyValue("--L"+l).trim())}"/><text x="${x+60}" y="${y+29}" ${l===1?'style="fill:#0F2233"':""}>L${l} ${esc(L(l).name.split(" ")[0])}</text></g>`});
+ s+=`<rect x="440" y="176" width="40" height="8" fill="#56616b"/>`;
+ // cab-less electric tractor with rounded front
+ s+=`<path d="M470 196 V112 Q470 92 492 92 H540 Q584 92 598 132 L604 160 V196 Z" fill="#0F766E"/><path d="M548 104 Q578 106 590 134 H548 Z" fill="#d7efec" opacity=".75"/><path d="M500 150 l10 -18 h-8 l6 -14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+ [[92,0],[150,0],[380,0],[500,0],[572,0]].forEach(([cx])=>{s+=`<circle cx="${cx}" cy="200" r="15" fill="#2b3640"/><circle cx="${cx}" cy="200" r="6" fill="#aab6be"/>`});
+ s+=`</g>`;sv.innerHTML=s;}
+$("#jsteps").innerHTML=JL.map(l=>{const ly=L(l),ts=THESES.filter(t=>t.layers.includes(l));
+  return `<article class="jstep" data-l="${l}"><div class="lt"><i style="background:${ly.color}"></i>Layer ${l}</div><h3>${esc(ly.name)}</h3><p class="q">${esc(ly.q)}</p><p>${esc(JTXT[l])}</p>
+  <p class="yours" id="yours-${l}"></p>
+  <div class="ts">${ts.map(t=>`<a href="#thesis-${t.n}" data-n="${t.n}">${t.n} · ${esc(t.who.split(" ")[0])}: ${esc(t.title.split(/[:,–]/)[0].split(" ").slice(0,6).join(" "))}${t.title.split(/[:,–]/)[0].split(" ").length>6?"…":""}</a>`).join("")}</div>
+  ${l===6?`<p class="note">${L6NOTE}</p>`:""}
+  <a class="more" data-layer="${l}">Show this layer in the depot →</a></article>`}).join("");
+document.querySelectorAll(".jstep .more").forEach(a=>a.onclick=()=>{const l=+a.dataset.layer;location.hash="#explore";setTimeout(()=>showLayer(l),50)});
+function setLoaded(k){document.querySelectorAll(".slot").forEach(g=>g.classList.toggle("off",+g.dataset.l>k));
+  document.querySelectorAll(".jstep").forEach(st=>st.classList.toggle("on",+st.dataset.l===k||(window.innerWidth<=900)));
+  $("#truckG").style.transform=`translateX(${-20+k*4}px)`;$("#jcapN").textContent=k;$("#jcapL").textContent=k?`Just loaded: L${k} ${L(k).name}`:"Empty truck"}
+function markJourney(){const r=ROLE&&ROLES.find(x=>x.k===ROLE);const mine=r?r.theses.map(f=>byFirst(f).n):[];
+  document.querySelectorAll(".jstep .ts a").forEach(a=>a.classList.toggle("mine",mine.includes(+a.dataset.n)));
+  JL.forEach(l=>{const st=document.querySelector(`.jstep[data-l="${l}"]`);const ns=THESES.filter(t=>t.layers.includes(l)&&mine.includes(t.n));
+    st.classList.toggle("mine",!!r&&(ns.length>0||r.start===l));$("#yours-"+l).textContent=r?(r.start===l?`Your starting point as ${r.name}. `:"")+(ns.length?`Highlighted: ${ns.length} thesis${ns.length>1?"es":""} relevant for ${r.name}.`:""):""})}
+{let cur=0;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=+e.target.dataset.l;setLoaded(cur)}})},{rootMargin:"-45% 0px -50% 0px"});
+ document.querySelectorAll(".jstep").forEach(s=>io.observe(s));
+ window.addEventListener("scroll",()=>{const j=$("#journey").getBoundingClientRect();if(j.top>window.innerHeight*0.4&&cur!==0){cur=0;setLoaded(0)}},{passive:true});
+ setLoaded(0);}
+
+/* ===== Landing: full-screen photo shrinks into the hero, one way ===== */
+const pin=$("#pin"),media=$("#media"),htext=$("#htext"),intro=$("#top");
+let VH=window.innerHeight,VW=window.innerWidth,LANDED=false;
+const ease=t=>1-Math.pow(1-t,3),lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function targetRect(){const H=58;if(VW>900)return {l:Math.round(VW*0.53),t:H,w:VW-Math.round(VW*0.53),h:VH-H,slant:16};
+  return {l:0,t:H,w:VW,h:Math.round(Math.min(VH*0.34,VW*0.62)),slant:0}}
+function layoutText(){const tr=targetRect();if(VW>900){const pad=Math.max(24,(VW-1320)/2+24);htext.style.left=pad+"px";htext.style.width=Math.min(560,tr.l-pad-40)+"px";htext.style.top="0px";
+    const h=htext.offsetHeight;htext.style.top=Math.max(tr.t+20,tr.t+(VH-tr.t-h)/2)+"px"}
+  else{htext.style.left="16px";htext.style.width=(VW-32)+"px";htext.style.top=(tr.t+tr.h+18)+"px"}}
+function frame(p){const e=ease(p),tr=targetRect();
+  media.style.left=lerp(0,tr.l,e)+"px";media.style.top=lerp(0,tr.t,e)+"px";media.style.width=lerp(VW,tr.w,e)+"px";media.style.height=lerp(VH,tr.h,e)+"px";
+  const s=tr.slant*e;media.style.clipPath=`polygon(${s}% 0,100% 0,100% 100%,0 100%)`;
+  $("#land").style.opacity=cl(1-p*2.2);$("#logos").style.opacity=cl((p-0.7)/0.3);
+  htext.style.opacity=cl((p-0.45)/0.5);htext.style.transform=`translateY(${(1-cl((p-0.45)/0.5))*24}px)`;
+  document.body.classList.toggle("landing",p<0.85)}
+function sizeIntro(){document.documentElement.style.setProperty("--vh",VH+"px");layoutText();
+  if(LANDED){const need=Math.max(VH,htext.offsetTop+htext.offsetHeight+28);pin.style.height=need+"px";intro.style.height=need+"px";pin.style.position="relative"}
+  else{intro.style.height=(VH*2)+"px"}}
+function land(){if(LANDED)return;LANDED=true;const y=window.scrollY;frame(1);sizeIntro();window.scrollTo({top:0,behavior:"instant"});}
+function onScroll(){if(LANDED)return;const p=cl(window.scrollY/VH);frame(p);if(p>=1)land()}
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduce||(location.hash&&location.hash!=="#top")){LANDED=true;frame(1)}else frame(0);
+sizeIntro();
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",()=>{if(Math.abs(window.innerWidth-VW)<2&&LANDED)return;VW=window.innerWidth;VH=window.innerHeight;sizeIntro();frame(LANDED?1:cl(window.scrollY/VH))});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{if(a.getAttribute("href")!=="#top")land()}));
+
+/* ===== Routing: every thesis has its own page with a shareable link ===== */
+function route(){const m=location.hash.match(/^#thesis-(\d)$/);
+  if(m){land();document.body.classList.add("page");document.querySelectorAll("article.thesis").forEach(a=>a.classList.toggle("show",a.id==="thesis-"+m[1]));
+    const t=THESES[+m[1]-1];document.title=`${t.who.split(" ")[0]}: ${t.title.split(":")[0]} · GlobalDrive`;window.scrollTo(0,0)}
+  else{const was=document.body.classList.contains("page");document.body.classList.remove("page");document.title="GlobalDrive 2026/27 · Internet of Logistics (demo)";
+    if(was){sizeIntro();const el=location.hash&&document.querySelector(location.hash);if(el)requestAnimationFrame(()=>requestAnimationFrame(()=>el.scrollIntoView({behavior:"instant"})))}}}
+window.addEventListener("hashchange",route);route();
+$("#shareBtn").onclick=e=>{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{e.target.textContent="Link copied"},()=>{e.target.textContent=u});setTimeout(()=>e.target.textContent="Copy link to this thesis",2500)};
+
+/* ===== helpers for demos ===== */
+const fmt=(v,d=0)=>v.toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+function demoFrame(key,title,body,note){const n=THESES.find(t=>t.demo===key).n;$("#demo-"+n).innerHTML=`<div class="demo-title"><span class="try">TRY IT</span><h4>${title}</h4></div>${body}<div class="illu">${note}</div>`}
+function seg(id,opts,val){return `<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===val}">${t}</button>`).join("")}</div>`}
+function bindSeg(id,cb){const el=$("#"+id);el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cb(b.dataset.v)})}
+function segVal(id){return $("#"+id+" button[aria-pressed=true]").dataset.v}
+
+/* ===== 1 Jonas: scenario calculator. DEMO DATA ONLY: all values below are rounded, illustrative
+   values for this website demo. They are not thesis results and not the sourced values of the thesis. ===== */
+const PAR={g:9.81,rho:1.188,cr:0.0055,cdA:5.7,aeroRatio:0.85,eta:0.85,calib:0.85,aux:2.3,ads:2.5,tractor:6300,trailer:7500,cabMass:-800,adsMass:150,gvw:42000,whkg:125,battPrice:200,usable:0.8,cmax:1.5,
+  chassis:191000,cabCost:20000,adsCost:30800,aeroFront:10000,mcs:8000,life:8,lifeKm:1.2e6,rate:0.05,fec:2500,calLife:10,maint:0.098,ins:4000,driverWage:30,operatorPerTruckHour:60/20,days:250,pDepot:0.209,effCh:0.93,stopLoss:15/60};
+const CYCLES={LH:{name:"Long haul",vf:0.97,ef:1.0,th:0.75},RD:{name:"Regional delivery",vf:0.78,ef:1.12,th:1.0},UD:{name:"Urban delivery",vf:0.45,ef:1.35,th:1.5}};
+const ann=(r,n)=>r/(1-Math.pow(1+r,-n));
+function evalTruck(s,d,v,B,Pc){
+  const cy=CYCLES[s.use];
+  const curb=PAR.tractor+PAR.trailer+B*1000/PAR.whkg+(d?PAR.cabMass+PAR.adsMass:0);
+  const cap=PAR.gvw-curb;if(cap<=2000)return null;
+  const payload=s.freight==="weight"?Math.min(cap,26000):Math.min(12900,cap);
+  const m=curb+payload,vE=v*cy.vf,vms=v/3.6,cdA=PAR.cdA*(d?PAR.aeroRatio:1);
+  const e=(m*PAR.g*PAR.cr+0.5*PAR.rho*cdA*vms*vms)*1000/3.6e6/PAR.eta*PAR.calib*cy.ef+(PAR.aux+(d?PAR.ads:0))/vE; // kWh/km
+  const usable=B*PAR.usable,L=s.use==="LH"?s.dist:2.2*s.dist,E=e*L;
+  const pDep=s.depot>0?s.depot:0,Ed=Math.min(E,usable,pDep*cy.th),Er=E-Ed;
+  const pEff=Math.min(Pc,PAR.cmax*B)*0.85,stops=Er>0.5?Math.ceil(Er/usable):0,tc=stops*PAR.stopLoss+Er/pEff;
+  const drive=L/vE;let tours;
+  if(d){tours=20/(drive+cy.th+tc)}else{const lost=Math.max(0,tc-0.75);tours=10.25/(drive+cy.th+lost);tours=Math.min(tours,9/drive)}
+  const kmY=tours*L*PAR.days;
+  let Edep=tours*Ed;if(!d&&pDep>0)Edep+=Math.min(Er,usable-Ed>0?usable-Ed:0); // overnight charge for the driver's truck
+  const Eday=tours*E,Epub=Math.max(0,Eday-Edep);
+  const energy=PAR.days*(Edep*PAR.pDepot+Epub*s.price)/PAR.effCh;
+  const battLife=Math.min(PAR.calLife,PAR.fec/(PAR.days*Eday/usable));
+  const vehicle=(PAR.chassis+(d?-PAR.cabCost+PAR.adsCost+PAR.aeroFront:0)+(Pc>400?PAR.mcs:0))*ann(PAR.rate,Math.min(PAR.life,PAR.lifeKm/kmY));
+  const battery=B*PAR.battPrice*ann(PAR.rate,battLife);
+  const people=d?PAR.operatorPerTruckHour*20*PAR.days:PAR.driverWage*11*PAR.days;
+  const other=PAR.maint*(d?1.25:1)*kmY+(d?0.9:1)*PAR.ins;
+  const parts={vehicle:vehicle/kmY,battery:battery/kmY,energy:energy/kmY,people:people/kmY,other:other/kmY};
+  const perKm=Object.values(parts).reduce((a,b)=>a+b,0);
+  return {d,v,B,Pc,e,payload,kmY,perKm,perTkm:perKm/(payload/1000),parts,stops,Ed,Er,L,tours,usable};
+}
+function optimise(s){let best=null;
+  for(let v=60;v<=80;v+=5)for(let B=200;B<=900;B+=50)for(const Pc of [400,1000]){const r=evalTruck(s,true,v,B,Pc);if(!r)continue;const k=s.metric==="tkm"?r.perTkm:r.perKm;if(!best||k<(s.metric==="tkm"?best.perTkm:best.perKm))best=r}
+  return best}
+const COST_COL={vehicle:"#153E5C",battery:"#2A8C8C",energy:"#F2A541",people:"#F06A28",other:"#9aa5ad"};
+const COST_NAME={vehicle:"Vehicle",battery:"Battery",energy:"Energy",people:"Driver / remote operator",other:"Maintenance, insurance"};
+demoFrame("jonas","Find the optimal driverless truck for your use case",`<p style="margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);color:#8a3512;font-size:.85rem"><b>Demo data.</b> All numbers in this calculator are illustrative values for the website demo. They are not thesis results.</p>
+ <p class="preset">Describe your transport task like a forwarder would. <a href="#" id="jPreset">Example: weight-limited regional distribution, 200 km radius, own depot charger, no CPO contract</a></p>
+ <div class="ctl">
+  <div><label for="jUse">Use case (VECTO mission profile)</label><select id="jUse"><option value="LH">Long haul (motorway)</option><option value="RD" selected>Regional delivery</option><option value="UD">Urban delivery</option></select></div>
+  <div><label>Freight</label>${seg("jFreight",[["weight","Weight-limited"],["volume","Volume-limited"]],"weight")}</div>
+  <div><label for="jDist" id="jDistLbl">Delivery radius</label><input type="range" id="jDist" min="30" max="300" step="10" value="200"><span class="val" id="jDistV"></span></div>
+  <div><label for="jDepot">Charging at my depot</label><select id="jDepot"><option value="0">None</option><option value="150">Yes, 150 kW</option><option value="400" selected>Yes, 400 kW</option></select></div>
+  <div><label for="jPrice">Contract with charge point operators (CPOs)</label><select id="jPrice"><option value="0.38" selected>None: ad hoc price 0.38 €/kWh</option><option value="0.35">Bilateral contract 0.35 €/kWh</option><option value="0.20">Bilateral contract 0.20 €/kWh</option></select></div>
+  <div><label>Compare by</label>${seg("jMetric",[["km","€ per km"],["tkm","€ per tonne-km"]],"km")}</div>
+ </div>
+ <div class="kpis" id="jKpis"></div>
+ <div class="bars" id="jBars"></div>
+ <div class="legend">${Object.keys(COST_COL).map(k=>`<span><i style="background:${COST_COL[k]}"></i>${COST_NAME[k]}</span>`).join("")}</div>`,
+ "Demo data: a strongly simplified model with rounded, illustrative values. Not results of the thesis.");
+function runJonas(){
+  const use=$("#jUse").value;
+  const dist=+$("#jDist").value;
+  const s={use,freight:segVal("jFreight"),dist,depot:+$("#jDepot").value,price:+$("#jPrice").value,metric:segVal("jMetric")};
+  $("#jDistV").textContent=` ${dist} km`;
+  const base=evalTruck(s,false,80,600,400),opt=optimise(s);
+  if(!base||!opt){$("#jKpis").innerHTML='<p>No feasible truck for this input.</p>';$("#jBars").innerHTML="";return}
+  const k=s.metric==="tkm"?"perTkm":"perKm",unit=s.metric==="tkm"?"€/tkm":"€/km",dig=s.metric==="tkm"?3:2;
+  const save=(1-opt[k]/base[k])*100;
+  const strat=(opt.Ed>0?`Charge ${fmt(opt.Ed)} kWh at the depot during loading`:"No depot charging")+(opt.stops?`, ${opt.stops} stop${opt.stops>1?"s":""} at ${fmt(opt.Pc)} kW per tour`:", no stop en route");
+  $("#jKpis").innerHTML=`<div class="kpi hi"><small>Saving vs. e-truck with driver</small><strong>${save>=0?"−":"+"}${fmt(Math.abs(save))} %</strong></div>
+   <div class="kpi"><small>Optimal cruising speed</small><strong>${opt.v} km/h</strong></div>
+   <div class="kpi"><small>Optimal battery</small><strong>${fmt(opt.B)} kWh</strong></div>
+   <div class="kpi"><small>Charging power en route</small><strong>${fmt(opt.Pc)} kW</strong></div>
+   <div class="kpi"><small>Payload</small><strong>${fmt(opt.payload/1000,1)} t</strong></div>
+   <div class="kpi"><small>Mileage per year</small><strong>${fmt(opt.kmY/1000)}k km</strong></div>
+   <div class="kpi" style="grid-column:1/-1"><small>Charging strategy</small><strong style="font-size:1rem">${strat}</strong></div>`;
+  const maxv=Math.max(base[k],opt[k]);
+  const row=(name,r)=>{const f=s.metric==="tkm"?1/(r.payload/1000):1;return `<div class="barrow"><span>${name}</span><div class="bar">${Object.keys(COST_COL).map(c=>`<span title="${COST_NAME[c]}: ${fmt(r.parts[c]*f,3)} ${unit}" style="width:${r.parts[c]*f/maxv*100}%;background:${COST_COL[c]}"></span>`).join("")}</div><b>${fmt(r[k],dig)} ${unit}</b></div>`};
+  $("#jBars").innerHTML=row("With driver (today)",base)+row("Driverless optimum",opt);
+}
+function jUseChanged(){const u=$("#jUse").value,r=$("#jDist");
+  if(u==="LH"){$("#jDistLbl").textContent="Route length between depots";r.min=150;r.max=900;r.step=50;if(+r.value<150)r.value=500}
+  else if(u==="RD"){$("#jDistLbl").textContent="Delivery radius around the depot";r.min=30;r.max=300;r.step=10;if(+r.value>300)r.value=200}
+  else{$("#jDistLbl").textContent="Delivery radius around the depot";r.min=10;r.max=80;r.step=5;if(+r.value>80)r.value=40}
+  runJonas()}
+$("#jUse").onchange=jUseChanged;["jDist","jDepot","jPrice"].forEach(id=>$("#"+id).oninput=runJonas);bindSeg("jFreight",runJonas);bindSeg("jMetric",runJonas);
+$("#jPreset").onclick=e=>{e.preventDefault();$("#jUse").value="RD";jUseChanged();$("#jDist").value=200;$("#jDepot").value="400";$("#jPrice").value="0.38";
+  ["jFreight","jMetric"].forEach((id,i)=>$("#"+id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===(i?"km":"weight")))));runJonas()};
+jUseChanged();
+
+/* ===== 2 Luis: charging network along a corridor ===== */
+demoFrame("luis","Charging sites for trucks with and without drivers",`
+ <div class="ctl"><div><label>Network built for</label>${seg("lMode",[["driver","Trucks with drivers"],["auto","Driverless trucks"]],"driver")}</div>
+ <div><label for="lRange">Usable range of the truck</label><input type="range" id="lRange" min="200" max="500" step="25" value="300"><span class="val" id="lRangeV"></span></div></div>
+ <svg id="lSvg" viewBox="0 0 800 150" style="width:100%;height:auto"></svg><div class="kpis" id="lKpis"></div>`,
+ "Illustrative corridor of 800 km with 200 electric trucks per day, 1.1 kWh/km and 1 MW chargers. With drivers, charging clusters in the daytime breaks (peak factor 2.0, sites every 50 km at service areas); without drivers it spreads over 24 h (peak factor 1.3, sites spaced by the truck's range). Not results of the thesis.");
+function runLuis(){const mode=segVal("lMode"),R=+$("#lRange").value;$("#lRangeV").textContent=` ${R} km`;
+  const len=800,trucks=200,e=1.1,P=1000,energy=trucks*len*e/1000; // MWh/day
+  const auto=mode==="auto",spacing=auto?Math.round(R*0.8/25)*25:50,sites=Math.floor(len/spacing),
+    chargers=Math.ceil(energy/(P/1000)/(auto?24:10)*(auto?1.3:2.0)),per=Math.ceil(chargers/sites),util=energy/(chargers*24*P/1000)*100;
+  let s=`<line x1="20" y1="80" x2="780" y2="80" stroke="#9aa5ad" stroke-width="10" stroke-linecap="round"/><text x="20" y="120" font-size="13" fill="#5b6b78">Munich</text><text x="780" y="120" font-size="13" fill="#5b6b78" text-anchor="end">Hamburg</text>`;
+  for(let i=1;i<=sites;i++){const x=20+760*(i*spacing/len);if(x>778)break;const r=Math.min(26,5+per*1.6);s+=`<circle cx="${x}" cy="80" r="${r}" fill="${auto?"#0F766E":"#4FB0A5"}" opacity=".85" stroke="#fff" stroke-width="2"/><text x="${x}" y="${80-r-6}" font-size="11" text-anchor="middle" fill="#0F2233">${per}</text>`}
+  $("#lSvg").innerHTML=s;
+  $("#lKpis").innerHTML=`<div class="kpi"><small>Charging sites</small><strong>${sites}</strong></div><div class="kpi"><small>Chargers per site</small><strong>${per}</strong></div><div class="kpi"><small>Chargers in total</small><strong>${chargers}</strong></div><div class="kpi"><small>Average utilisation</small><strong>${fmt(util)} %</strong></div>`}
+bindSeg("lMode",runLuis);$("#lRange").oninput=runLuis;runLuis();
+
+/* ===== chart helper (24 h lines) ===== */
+function chart24(series,max,unit){const W=760,H=200,px=40,py=14;const X=h=>px+h*(W-px-10)/24,Y=v=>H-py-(v/max)*(H-2*py);
+  let s=`<line x1="${px}" y1="${H-py}" x2="${W-10}" y2="${H-py}" stroke="#cfd8dd"/>`;
+  for(let h=0;h<=24;h+=6)s+=`<text x="${X(h)}" y="${H}" font-size="11" fill="#5b6b78" text-anchor="${h===24?"end":h===0?"start":"middle"}">${String(h).padStart(2,"0")}:00</text>`;
+  for(let k=0;k<=1;k+=0.5)s+=`<text x="${px-6}" y="${Y(max*k)+4}" font-size="10" fill="#5b6b78" text-anchor="end">${fmt(max*k)}</text><line x1="${px}" x2="${W-10}" y1="${Y(max*k)}" y2="${Y(max*k)}" stroke="#eef2f4"/>`;
+  series.forEach(se=>{const d=se.v.map((v,h)=>`${h?"L":"M"}${X(h+0.5).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+    s+=se.fill?`<path d="${d}L${X(23.5)},${Y(0)}L${X(0.5)},${Y(0)}Z" fill="${se.c}" opacity=".25"/><path d="${d}" fill="none" stroke="${se.c}" stroke-width="2.5"/>`:`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="2.5" ${se.dash?'stroke-dasharray="6 4"':""}/>`});
+  return `<svg viewBox="0 0 ${W} ${H+4}" style="width:100%;height:auto">${s}</svg><div class="legend">${series.map(se=>`<span><i style="background:${se.c}"></i>${se.n}</span>`).join("")}<span>${unit}</span></div>`}
+
+/* ===== 3 Damian: depot energy management with visiting trucks ===== */
+demoFrame("damian","Run the depot's energy for one day",`
+ <div class="ctl"><div><label for="dVis">Visiting trucks charging at midday</label><input type="range" id="dVis" min="0" max="12" value="4"><span class="val" id="dVisV"></span></div>
+ <div><label>Stationary battery (600 kWh)</label>${seg("dBat",[["off","Off"],["on","On"]],"on")}</div></div>
+ <div id="dChart"></div><div class="kpis" id="dKpis"></div>`,
+ "Illustrative day: 400 kWp PV roof, 10 own trucks charging 300 kWh each overnight, each visiting truck takes 250 kWh between 10:00 and 16:00, a simple battery rule (store PV surplus, discharge above 300 kW grid load) and a margin of 0.12 €/kWh on sold energy. Not results of the thesis.");
+function runDamian(){const nV=+$("#dVis").value,bat=segVal("dBat")==="on";$("#dVisV").textContent=` ${nV} trucks`;
+  const pv=[...Array(24)].map((_,h)=>h<6||h>20?0:400*Math.pow(Math.sin(Math.PI*(h-6)/14),1.5));
+  const own=[...Array(24)].map((_,h)=>(h>=19||h<5)?3000/10:0);
+  const vis=[...Array(24)].map((_,h)=>(h>=10&&h<16)?nV*250/6:0);
+  const load=own.map((v,h)=>v+vis[h]+40);
+  let soc=bat?200:0;const grid=[];
+  for(let h=0;h<24;h++){let net=load[h]-pv[h];if(bat){if(net<0){const c=Math.min(-net,600-soc,300);soc+=c*0.95;net+=c}else if(net>300){const dch=Math.min(net-300,soc,300);soc-=dch;net-=dch}}grid.push(net)}
+  const gridPlus=grid.map(v=>Math.max(0,v));const peak=Math.max(...gridPlus),pvSum=pv.reduce((a,b)=>a+b,0),feed=grid.filter(v=>v<0).reduce((a,b)=>a-b,0);
+  $("#dChart").innerHTML=chart24([{n:"PV generation",c:"#F2A541",v:pv,fill:true},{n:"Charging demand",c:"#153E5C",v:load},{n:"Drawn from grid",c:"#F06A28",v:gridPlus,dash:true}],Math.max(900,Math.ceil(Math.max(...load)/100)*100),"kW");
+  $("#dKpis").innerHTML=`<div class="kpi"><small>Grid peak</small><strong>${fmt(peak)} kW</strong></div><div class="kpi"><small>PV used on site</small><strong>${fmt((1-feed/pvSum)*100)} %</strong></div><div class="kpi"><small>Energy sold to visitors</small><strong>${fmt(nV*250)} kWh</strong></div><div class="kpi"><small>Margin per day</small><strong>${fmt(nV*250*0.12)} €</strong></div>`}
+$("#dVis").oninput=runDamian;bindSeg("dBat",runDamian);runDamian();
+
+/* ===== 4 Thomas: sharing chargers between neighbours ===== */
+demoFrame("thomas","How many chargers do three neighbours need?",`
+ <div class="ctl"><div><label>Scenario</label>${seg("tMode",[["sep","Each firm alone"],["share","Shared chargers"],["info","Shared + information"]],"sep")}</div></div>
+ <div id="tChart"></div><div class="kpis" id="tKpis"></div>`,
+ "Illustrative arrival profiles of three firms (trucks that want to charge at the same time, per hour). 'Shared + information': firms announce arrivals, so a truck that can wait up to 2 hours is moved to a quieter hour. Not results of the thesis.");
+const FIRMS=[[0,0,0,0,0,1,2,3,3,2,1,1,1,1,1,2,3,4,4,3,2,1,0,0],[1,1,1,0,0,0,0,1,2,3,3,2,2,2,1,1,1,2,2,2,1,1,1,1],[0,0,0,0,1,2,3,2,1,0,0,0,1,2,3,3,2,1,0,0,0,0,0,0]];
+function flatten(arr,shift){const a=arr.slice();for(let it=0;it<200;it++){let pk=a.indexOf(Math.max(...a)),moved=false;for(let s=1;s<=shift&&!moved;s++){const j=(pk+s)%24;if(a[j]<a[pk]-1){a[pk]--;a[j]++;moved=true}}if(!moved)break}return a}
+function runThomas(){const m=segVal("tMode");const sum=[...Array(24)].map((_,h)=>FIRMS.reduce((s,f)=>s+f[h],0));
+  const sep=FIRMS.reduce((s,f)=>s+Math.max(...f),0),share=Math.max(...sum),infoArr=flatten(sum,2),info=Math.max(...infoArr);
+  const cur=m==="sep"?sep:m==="share"?share:info;
+  const series=m==="sep"?FIRMS.map((f,i)=>({n:"Firm "+"ABC"[i],c:["#153E5C","#2A8C8C","#F2A541"][i],v:f})):[{n:"All three firms",c:"#153E5C",v:sum,fill:true}].concat(m==="info"?[{n:"After coordination",c:"#F06A28",v:infoArr,dash:true}]:[]);
+  $("#tChart").innerHTML=chart24(series,Math.max(...sum)+1,"trucks charging at once");
+  $("#tKpis").innerHTML=`<div class="kpi hi"><small>Chargers needed</small><strong>${cur}</strong></div><div class="kpi"><small>Each firm alone</small><strong>${sep}</strong></div><div class="kpi"><small>Shared</small><strong>${share}</strong></div><div class="kpi"><small>Shared + information</small><strong>${info}</strong></div>`}
+bindSeg("tMode",runThomas);runThomas();
+
+/* ===== 5 Theresa: driver note to shared knowledge ===== */
+const NOTES=[
+ {txt:"Müller Logistik in Garching: after 6 pm the main gate is closed, go round to the rear entrance on Lilienthalstraße. Only ramp 7 is high enough for our trailers. Night shift is Ahmed, call him when you arrive.",
+  f:[["Location","Müller Logistik, Garching"],["Access","Rear entrance, Lilienthalstraße (after 18:00)"],["Ramp","Ramp 7, fits standard trailers"],["Contact","Ahmed, night shift, call on arrival"],["Status","Reported once, waiting for a second confirmation"]],to:"Drivers with stops in Garching · dispatch · route planner of autonomous trucks"},
+ {txt:"Bridge on the B471 near Dachau has a height limit of 3.8 m because of the construction site. Take the detour through Karlsfeld, adds about 10 minutes.",
+  f:[["Location","B471 near Dachau, bridge"],["Restriction","Height limit 3.8 m (construction site)"],["Detour","Via Karlsfeld, about +10 min"],["Valid","Until the construction ends (date unknown)"],["Status","Matches 2 earlier reports, confirmed"]],to:"All vehicles over 3.8 m on this road · navigation"},
+ {txt:"At the port terminal charging bay 3 is often blocked by diesel trucks in the morning. Better charge fully at the depot before you leave.",
+  f:[["Location","Port terminal, charging bay 3"],["Problem","Often blocked by diesel trucks, mornings"],["Advice","Charge fully at the depot before departure"],["Affects","Electric trucks, morning tours"],["Status","New, sent to the terminal operator"]],to:"Electric truck drivers on port tours · charging planner"}];
+demoFrame("theresa","Turn a driver's note into shared knowledge",`
+ <div class="ctl"><div><label>Pick a driver's note</label>${seg("nPick",[["0","Customer access"],["1","Road restriction"],["2","Charging problem"]],"0")}</div></div>
+ <div id="nBody"></div>`,
+ "Pre-made examples. No live language model is called on this page.");
+function runTheresa(){const n=NOTES[+segVal("nPick")];
+  $("#nBody").innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+   <div class="kpi"><small>1 · Driver's note (voice or text)</small><p style="margin:6px 0 0;font-style:italic">“${esc(n.txt)}”</p></div>
+   <div class="kpi"><small>2 · The agent extracts and checks</small>${n.f.map(([k,v],i)=>`<div style="opacity:0;transition:opacity .3s;margin-top:6px" class="nf" data-i="${i}"><b style="color:var(--ink)">${k}:</b> ${esc(v)}</div>`).join("")}</div>
+   <div class="kpi"><small>3 · Shared with</small><p style="margin:6px 0 0">${esc(n.to)}</p></div></div>`;
+  document.querySelectorAll(".nf").forEach(el=>setTimeout(()=>el.style.opacity=1,250+350*+el.dataset.i))}
+bindSeg("nPick",runTheresa);runTheresa();
+
+/* ===== placeholders (KTH theses) ===== */
+THESES.filter(t=>t.demo==="placeholder").forEach(t=>{$("#demo-"+t.n).innerHTML=`<div class="placeholder"><b>Interactive element coming</b><br>Idea: ${esc(t.idea)}<br><span class="hint">Built by the author in the shared slot for interactive elements.</span></div>`});
+</script>
+</body>
+</html>
