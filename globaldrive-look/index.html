@@ -40,7 +40,7 @@ header nav a:hover{background:var(--soft)}
 .btn:hover{filter:brightness(.95)}
 /* explorer */
 .roles{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 -6px}.roles .cap{font-size:.85rem;font-weight:700;color:var(--ink);margin-right:4px}.rbtn{all:unset;cursor:pointer;font-size:.85rem;padding:7px 13px;border-radius:0;border:1.5px solid var(--accent);color:#B5591B;background:#fff}.rbtn[aria-pressed=true]{background:var(--accent);color:#fff}.rbtn:focus-visible{outline:3px solid var(--ink)}
-.explorer{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:16px;margin:20px auto 8px}
+.explorer{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:16px;margin:20px auto 8px}
 .layers{display:flex;flex-direction:column;gap:6px}
 .layers .cap{font-size:.78rem;color:var(--muted);margin:0 0 2px}
 .lbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:.86rem;line-height:1.25;transition:transform .15s,border-color .15s}
@@ -159,7 +159,7 @@ select{font:inherit;font-size:.9rem;padding:7px 8px;border:1px solid var(--line)
 footer{padding:28px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 /* mobile */
 @media (max-width:1100px){
-  .explorer{grid-template-columns:200px minmax(0,1fr)}
+  .explorer{grid-template-columns:230px minmax(0,1fr)}
   .explorer .panel{grid-column:1 / -1}
 }
 @media (max-width:760px){
@@ -347,7 +347,11 @@ body.page .pagebar{display:flex;justify-content:space-between;align-items:center
 .tp-h span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:.82rem}
 .tp-h h4{font-size:1.05rem}
 .tp-sec .guide{font-size:.82rem;color:var(--muted);font-style:italic;margin:6px 0 12px}
-.tstack{display:flex;flex-direction:column;gap:4px}
+.tstack{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px}
+.trows{display:flex;flex-direction:column;gap:4px}
+.tside{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 4px;background:var(--soft);color:var(--muted);font-size:.84rem}
+.tside span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.tside.on{color:#fff;font-weight:600}
 .tl{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:.84rem;padding:6px 10px;border-radius:0;background:var(--soft);color:var(--muted)}
 .tl.on{color:#fff;font-weight:600}
 .tl small{flex-basis:100%;font-weight:400;opacity:.9}
@@ -423,6 +427,12 @@ section.block{border-top:0}
 .pin button svg{stroke:var(--navy)}
 .pin.active button{background:var(--navy)}
 .pin .tip{background:var(--navy)}
+/* layer stack: L6 as a column beside L5–L1 */
+.lstack{display:grid;grid-template-columns:46px minmax(0,1fr);gap:6px}
+.lrows{display:flex;flex-direction:column;gap:6px}
+.lbtn.side{flex-direction:column;justify-content:flex-start;align-items:center;gap:12px;padding:8px 4px}
+.lbtn.side span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;color:var(--text)}
+@media (max-width:760px){.lstack,.lrows{display:flex;flex-direction:row;gap:6px}.lbtn.side{flex-direction:row;padding:6px 10px 6px 6px}}
 /* theses: card grid with a filter bar */
 .tfilter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
 .tfilter .cap{font-size:.85rem;color:var(--muted);margin-right:4px}
@@ -840,8 +850,11 @@ panel.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)sh
 document.querySelectorAll(".hs").forEach(h=>{const go=()=>showThesis(+h.dataset.n);h.addEventListener("click",go);h.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 const col=$("#layerCol");
 {const b=document.createElement("button");b.className="lbtn all";b.dataset.id="0";b.setAttribute("aria-pressed","true");b.innerHTML="<b>All</b><span>Show everything</span>";b.onclick=()=>showLayer(0);col.appendChild(b);}
-LAYERS.forEach(l=>{const b=document.createElement("button");b.className="lbtn";b.dataset.id=l.id;b.setAttribute("aria-pressed","false");b.title=l.name;
-  b.innerHTML=`<b style="background:${l.color};${l.dark?"color:#0F2233":""}">L${l.id}</b><span>${esc(l.name)}</span>`;b.onclick=()=>showLayer(l.id);col.appendChild(b)});
+// L6 runs as a vertical column beside L5 to L1, because rules apply on every layer
+{const stk=document.createElement("div"),rows=document.createElement("div");stk.className="lstack";rows.className="lrows";
+ LAYERS.forEach(l=>{const b=document.createElement("button");b.className="lbtn"+(l.side?" side":"");b.dataset.id=l.id;b.setAttribute("aria-pressed","false");b.title=l.name;
+  b.innerHTML=`<b style="background:${l.color};${l.dark?"color:#0F2233":""}">L${l.id}</b><span>${esc(l.name)}</span>`;b.onclick=()=>showLayer(l.id);(l.side?stk:rows).appendChild(b)});
+ stk.appendChild(rows);col.appendChild(stk)}
 $("#linkBtn").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",String(on));$("#links").style.display=on?"":"none"};
 showLayer(0);
 
@@ -1026,7 +1039,8 @@ function thesisPage(t){
   const [needs,delivers]=(t.iface||"→").split("→").map(x=>x.trim());
   const rolesFor=ROLES.filter(r=>r.theses.includes(t.who.split(" ")[0])||Object.values(PATHS).some(()=>false));
   const i=t.n-1,prev=THESES[(i+8)%9],next=THESES[(i+1)%9];
-  const stack=[6,5,4,3,2,1].map(l=>{const ly=L(l),on=t.layers.includes(l);return `<div class="tl${on?" on":""}" style="${on?`background:${ly.color};${ly.dark?"color:#0F2233":""}`:""}"><b>L${l}</b>${esc(ly.name)}${on?`<small>${esc(ly.q)}</small>`:""}</div>`}).join("");
+  const l6=L(6),on6=t.layers.includes(6);
+  const stack=`<div class="tside${on6?" on":""}" style="${on6?`background:${l6.color}`:""}" title="${esc(l6.q)}"><b>L6</b><span>${esc(l6.name)}</span></div><div class="trows">`+[5,4,3,2,1].map(l=>{const ly=L(l),on=t.layers.includes(l);return `<div class="tl${on?" on":""}" style="${on?`background:${ly.color};${ly.dark?"color:#0F2233":""}`:""}"><b>L${l}</b>${esc(ly.name)}${on?`<small>${esc(ly.q)}</small>`:""}</div>`}).join("")+`</div>`;
   const others=t.layers.map(l=>{const os=THESES.filter(o=>o.n!==t.n&&o.layers.includes(l));return `<p class="hint">Also on L${l}: ${os.map(o=>`<a href="#thesis-${o.n}">${esc(o.label)}</a>`).join(" · ")||"no other thesis"}</p>`}).join("");
   return `<article class="thesis" id="thesis-${t.n}">
   <div class="tp-head"><div class="tp-icon">${svgI(t.icon)}</div><div>
