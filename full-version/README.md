@@ -36,11 +36,12 @@ Open `index.html` in a browser; there is no build step. The draft in `../draft/`
   bays, fences, a lamp and a tree were moved where they clashed with other objects. The
   second truck on the motorway has a normal cab (with driver), the first one the cab-less
   driverless design.
-- **Theses section.** The nine theses are grouped in the four missing pieces from the
-  Package C slides (the right truck, charging infrastructure, coordination in operation,
-  shared knowledge and rules), one row per group. Pointing at a thesis highlights the
-  theses it is linked to. Links follow the Package C slides; theses are numbered in group
-  order, so the thesis links (#thesis-1 … #thesis-9) changed.
+- **Theses section.** Same card grid and order as before, with a filter bar on top: all
+  theses, the four missing pieces from the Package C slides (the right truck, charging
+  infrastructure, coordination in operation, shared knowledge and rules) and, once a role
+  is chosen, "On your route". A click shows only the matching theses; a second click shows
+  all again. Each card names its missing piece, and pointing at a thesis highlights the
+  theses it is linked to. Links follow the Package C slides.
 
 ## Status
 

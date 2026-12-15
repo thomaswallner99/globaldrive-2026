@@ -423,31 +423,35 @@ section.block{border-top:0}
 .pin button svg{stroke:var(--navy)}
 .pin.active button{background:var(--navy)}
 .pin .tip{background:var(--navy)}
-/* theses: four groups, one row each */
-.tgroups{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-.tgroup{display:grid;grid-template-columns:260px minmax(0,1fr);gap:10px;align-items:stretch}
-.tg-head{background:var(--navy);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
-.tg-n{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);font-weight:700;font-size:.9rem}
-.tg-head b{display:block;font-size:1.02rem;line-height:1.25}
-.tg-head small{display:block;color:#cfe0ee;font-size:.86rem;margin-top:5px;line-height:1.35}
-.tg-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.tcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border:1px solid var(--line);background:#fff;padding:12px 14px;transition:opacity .15s,border-color .15s,background .15s}
+/* theses: card grid with a filter bar */
+.tfilter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
+.tfilter .cap{font-size:.85rem;color:var(--muted);margin-right:4px}
+.tfilter button{all:unset;box-sizing:border-box;cursor:pointer;font-size:.86rem;padding:7px 12px;border:1px solid var(--line);background:#fff;color:var(--text)}
+.tfilter button b{font-weight:700;color:var(--blue);margin-left:6px}
+.tfilter button:hover{border-color:var(--navy)}
+.tfilter button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tfilter button[aria-pressed=true] b{color:#cfe0ee}
+.tfilter button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tfilter button.route{border-color:var(--accent)}
+.tfilter button.route[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.tfilter .count{font-size:.85rem;color:var(--muted);margin-left:auto}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:12px}
+.tcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);padding:14px;background:#fff;transition:opacity .15s,border-color .15s,background .15s}
+.tcard[hidden]{display:none}
 .tcard:hover,.tcard:focus-visible{border-color:var(--navy);outline:none}
-.tc-top{display:flex;align-items:center;gap:8px}
-.tcard .n{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.8rem}
-.tc-top b{color:var(--navy);font-size:.95rem;line-height:1.2}
-.tc-top .uni{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid var(--line);padding:1px 6px}
-.tcard h4{font-size:.86rem;font-weight:400;color:var(--text);line-height:1.35;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tcard .who{font-size:.84rem;font-weight:700;color:var(--text)}
-.tc-links{font-size:.78rem;color:var(--muted);margin-top:auto;padding-top:7px;border-top:1px solid var(--line)}
-.tc-links b{color:var(--navy);font-weight:700}
-.tgroups.hl .tcard{opacity:.38}
-.tgroups.hl .tcard.cur,.tgroups.hl .tcard.lnk{opacity:1}
+.tcard .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);margin-right:6px;vertical-align:middle}
+.tcard .n svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tcard .lab{font-size:.8rem;color:var(--muted)}
+.tcard h4{font-size:.95rem;margin:8px 0 4px;color:#000}
+.tcard .who{font-size:.8rem;color:var(--muted)}
+.tcard .grp{display:block;margin-top:8px;font-size:.76rem;color:var(--blue)}
+.tgrid.hl .tcard{opacity:.38}
+.tgrid.hl .tcard.cur,.tgrid.hl .tcard.lnk{opacity:1}
 .tcard.cur{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .tcard.lnk{border-color:var(--blue);background:var(--blue-light)}
 .tcard.mine{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.foryou{align-self:flex-start;font-style:normal;font-size:.72rem;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;margin:2px 0 0}
-.tbc{color:var(--accent);background:var(--accent-soft)}
+.foryou{display:inline-block;font-style:normal;font-size:.72rem;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;margin-left:6px}
+.tbc{color:var(--accent);background:var(--accent-soft);white-space:nowrap}
 /* thesis pages */
 .tp-icon{background:var(--navy)}
 .tp-head .num{color:var(--blue);letter-spacing:0;text-transform:none;font-size:.92rem}
@@ -474,9 +478,7 @@ section.block{border-top:0}
 .member{border-color:var(--line)}
 .logopanel{background:var(--navy)}
 footer{border-top:2px solid var(--navy);color:var(--text)}
-@media (max-width:1100px){.tgroup{grid-template-columns:200px minmax(0,1fr)}.tg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.tgroup{grid-template-columns:1fr}.tg-head{padding:10px 14px}}
-@media (max-width:520px){.tg-cards{grid-template-columns:1fr}}
+@media (max-width:760px){.tfilter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tfilter button{flex:none}.tfilter .count{display:none}}
 </style>
 </head>
 <body>
@@ -541,7 +543,8 @@ footer{border-top:2px solid var(--navy);color:var(--text)}
     <h2>Nine theses, one network</h2>
     <p id="thesesIntro"></p>
   </div>
-  <div class="tgroups" id="tgrid"></div>
+  <div class="tfilter" id="tFilter" role="group" aria-label="Filter the theses"></div>
+  <div class="tgrid" id="tgrid"></div>
   <div class="pagebar wrap" style="padding-left:0;padding-right:0"><a href="#theses" id="backAll">← All theses</a><button class="sharebtn" id="shareBtn">Copy link to this thesis</button></div><div id="thesisPages"></div>
 </div></section>
 
@@ -651,8 +654,8 @@ const GROUPS=[{k:"truck",t:"The right truck",q:"What does the truck itself need?
  {k:"share",t:"Shared knowledge and rules",q:"What do firms share, and who gains?"}];
 const GROUP_OF={1:"truck",2:"charging",9:"charging",4:"charging",3:"charging",8:"coord",6:"coord",5:"share",7:"share"};
 THESES_RAW.forEach(t=>t.group=GROUP_OF[t.n]);
-// display order: by group, along the four missing pieces
-const ORDER=[1,2,9,4,3,8,6,5,7];
+// display order: TUM and KTH alternate (old numbers in new order)
+const ORDER=[5,6,1,8,2,9,3,7,4];
 const NEWN={};ORDER.forEach((o,i)=>NEWN[o]=i+1);
 const THESES=ORDER.map((o,i)=>{const t=THESES_RAW[o-1];return Object.assign({},t,{n:i+1,links:t.links.map(k=>NEWN[k])})});
 const LINKS=LINKS_RAW.map(([a,b])=>[NEWN[a],NEWN[b]]);
@@ -1043,15 +1046,24 @@ function thesisPage(t){
   <div class="tp-foot"><a href="#thesis-${prev.n}">← ${esc(prev.label)}</a><a href="#theses">All theses</a><a href="#thesis-${next.n}">${esc(next.label)} →</a></div></article>`}
 $("#thesisPages").innerHTML=THESES.map(thesisPage).join("");
 $("#thesisPages").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;const el=document.getElementById(b.dataset.sec);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-130,behavior:"smooth"})});
+let TFILTER="all";
 function renderTgrid(){const r=ROLE&&ROLES.find(x=>x.k===ROLE),p=ROLE&&PATHS[ROLE];
   const mine=r?[...new Set([].concat(r.theses,...p.stops.map(s=>s.th||[])))].map(f=>byFirst(f).n):[];
-  $("#thesesIntro").textContent=r?`For ${r.name}: the ${mine.length} theses on your route are marked. Point at a thesis to see which theses it is linked to.`:"Each row is one missing piece around the electric truck. Point at a thesis to see which theses it is linked to, select it to open its page. Working titles, texts are drafts for the authors to check.";
-  const card=t=>`<a class="tcard${mine.includes(t.n)?" mine":""}" href="#thesis-${t.n}" data-n="${t.n}"><div class="tc-top"><span class="n">${t.n}</span><b>${esc(t.label)}</b><span class="uni">${t.uni}</span></div><h4>${esc(t.title)}</h4><div class="who">${esc(t.who)}${t.tbc?'<span class="tbc">title to confirm</span>':""}</div><div class="tc-links"><b>Linked:</b> ${t.links.map(k=>esc(THESES[k-1].label)).join(" · ")||"to confirm"}</div>${mine.includes(t.n)?'<em class="foryou">On your route</em>':""}</a>`;
-  const box=$("#tgrid");
-  box.innerHTML=GROUPS.map((g,gi)=>`<div class="tgroup"><div class="tg-head"><span class="tg-n">${gi+1}</span><div><b>${esc(g.t)}</b><small>${esc(g.q)}</small></div></div><div class="tg-cards">${THESES.filter(t=>t.group===g.k).map(card).join("")}</div></div>`).join("");
-  const on=n=>{const t=THESES[n-1];box.classList.add("hl");box.querySelectorAll(".tcard").forEach(c=>{const k=+c.dataset.n;c.classList.toggle("cur",k===n);c.classList.toggle("lnk",t.links.includes(k))})};
-  const off=()=>{box.classList.remove("hl");box.querySelectorAll(".tcard").forEach(c=>c.classList.remove("cur","lnk"))};
-  box.querySelectorAll(".tcard").forEach(c=>{const n=+c.dataset.n;c.addEventListener("mouseenter",()=>on(n));c.addEventListener("focus",()=>on(n));c.addEventListener("mouseleave",off);c.addEventListener("blur",off)})}
+  if(TFILTER==="route"&&!r)TFILTER="all";
+  const list=THESES.slice().sort((a,b)=>(mine.includes(b.n)-mine.includes(a.n))||a.n-b.n);
+  $("#thesesIntro").textContent=r?`Sorted for ${r.name}: the ${mine.length} theses on your route come first. Filter by missing piece, or point at a thesis to see which theses it is linked to.`:"Filter by the missing piece a thesis works on, or point at a thesis to see which theses it is linked to. Each thesis has its own page with a link you can share. Working titles, texts are drafts for the authors to check.";
+  const opts=[["all","All theses",THESES.length]].concat(r?[["route","On your route",mine.length]]:[]).concat(GROUPS.map(g=>[g.k,g.t,THESES.filter(t=>t.group===g.k).length]));
+  $("#tFilter").innerHTML=`<span class="cap">Show</span>`+opts.map(([k,nm,c])=>`<button data-f="${k}" class="${k==="route"?"route":""}" aria-pressed="${k===TFILTER}">${esc(nm)}<b>${c}</b></button>`).join("")+`<span class="count" id="tCount" aria-live="polite"></span>`;
+  const grid=$("#tgrid");
+  grid.innerHTML=list.map(t=>`<a class="tcard${mine.includes(t.n)?" mine":""}" href="#thesis-${t.n}" data-n="${t.n}" data-g="${t.group}"><span class="n">${svgI(t.icon)}</span><span class="lab">${esc(t.label)} · ${t.uni}</span>${mine.includes(t.n)?`<em class="foryou">On your route</em>`:""}<h4>${esc(t.title)}${t.tbc?'<span class="tbc">to confirm</span>':""}</h4><span class="who">${esc(t.who)}</span><span class="grp">${esc(GROUPS.find(g=>g.k===t.group).t)}</span></a>`).join("");
+  const apply=()=>{let n=0;grid.querySelectorAll(".tcard").forEach(c=>{const k=+c.dataset.n,show=TFILTER==="all"||(TFILTER==="route"?mine.includes(k):c.dataset.g===TFILTER);c.hidden=!show;if(show)n++});
+    $("#tFilter").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===TFILTER)));
+    $("#tCount").textContent=TFILTER==="all"?"":`${n} of ${THESES.length} theses`};
+  $("#tFilter").onclick=e=>{const b=e.target.closest("button");if(!b)return;TFILTER=(b.dataset.f===TFILTER&&TFILTER!=="all")?"all":b.dataset.f;apply()};
+  const on=n=>{const t=THESES[n-1];grid.classList.add("hl");grid.querySelectorAll(".tcard").forEach(c=>{const k=+c.dataset.n;c.classList.toggle("cur",k===n);c.classList.toggle("lnk",t.links.includes(k))})};
+  const off=()=>{grid.classList.remove("hl");grid.querySelectorAll(".tcard").forEach(c=>c.classList.remove("cur","lnk"))};
+  grid.querySelectorAll(".tcard").forEach(c=>{const n=+c.dataset.n;c.addEventListener("mouseenter",()=>on(n));c.addEventListener("focus",()=>on(n));c.addEventListener("mouseleave",off);c.addEventListener("blur",off)});
+  apply()}
 renderTgrid();
 
 document.querySelectorAll("[data-scene]").forEach(a=>a.onclick=()=>{const n=+a.dataset.scene;location.hash="#explore";setTimeout(()=>{showLayer(0);showThesis(n)},50)});
