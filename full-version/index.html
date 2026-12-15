@@ -7,27 +7,25 @@
 <meta name="description" content="Demo of a redesigned GlobalDrive website: one depot scene, nine theses, one connected network.">
 <style>
 :root{
-  /* GlobalDrive slide master: Arial, black titles, blue subtitles, navy header bars, light grey-blue panels */
-  --ink:#000000;--text:#1B2530;--muted:#5E6A75;--line:#D3DAE1;--bg:#ffffff;--soft:#EEF1F5;
-  --navy:#003359;--blue:#0065BD;--blue-dark:#005293;--blue-light:#D7E6F3;--pale:#98C6EA;
-  --teal:#0065BD;--teal-dark:#005293;--teal-light:#D7E6F3;--accent:#E37222;--accent-soft:#FBEADF;
-  --L1:#98C6EA;--L2:#64A0C8;--L3:#0065BD;--L4:#005293;--L5:#003359;--L6:#6A757F;
-  --radius:0px;--maxw:1320px;
+  --ink:#0F2233;--text:#22313f;--muted:#5b6b78;--line:#dbe3e8;--bg:#ffffff;--soft:#f3f7f6;
+  --teal:#0F766E;--teal-dark:#0B5752;--teal-light:#d7efec;--accent:#F06A28;--accent-soft:#fff1e8;
+  --L1:#8FD3C3;--L2:#4FB0A5;--L3:#2A8C8C;--L4:#1D6273;--L5:#153E5C;--L6:#3b3f46;
+  --radius:10px;--maxw:1320px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:58px}
-body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:var(--text);background:var(--bg);line-height:1.5}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.5}
 a{color:var(--teal)}
 h1,h2,h3,h4{color:var(--ink);line-height:1.2;margin:0}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .demo-flag{background:var(--ink);color:#cfe3df;font-size:.78rem;text-align:center;padding:5px 10px}
 /* header */
-header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:20px;height:58px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
-.logo i{width:26px;height:26px;border-radius:0;background:linear-gradient(135deg,var(--L1),var(--L5));display:inline-block}
+.logo i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--L1),var(--L5));display:inline-block}
 header nav{margin-left:auto;display:flex;gap:4px}
-header nav a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:0}
+header nav a{color:var(--ink);text-decoration:none;font-size:.92rem;padding:8px 12px;border-radius:8px}
 header nav a:hover{background:var(--soft)}
 /* hero */
 .hero{padding:28px 0 8px}
@@ -35,26 +33,26 @@ header nav a:hover{background:var(--soft)}
 .hero h1{font-size:clamp(1.6rem,3.2vw,2.5rem);margin:6px 0 8px;max-width:900px}
 .hero p.lead{margin:0;color:var(--muted);max-width:820px;font-size:1.05rem}
 .paths{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:0;font-weight:600;font-size:.9rem;text-decoration:none;border:1.5px solid var(--teal);color:var(--teal);background:#fff;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.9rem;text-decoration:none;border:1.5px solid var(--teal);color:var(--teal);background:#fff;cursor:pointer}
 .btn.primary{background:var(--teal);color:#fff}
 .btn:hover{filter:brightness(.95)}
 /* explorer */
-.roles{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 -6px}.roles .cap{font-size:.85rem;font-weight:700;color:var(--ink);margin-right:4px}.rbtn{all:unset;cursor:pointer;font-size:.85rem;padding:7px 13px;border-radius:0;border:1.5px solid var(--accent);color:#B5591B;background:#fff}.rbtn[aria-pressed=true]{background:var(--accent);color:#fff}.rbtn:focus-visible{outline:3px solid var(--ink)}
+.roles{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 -6px}.roles .cap{font-size:.85rem;font-weight:700;color:var(--ink);margin-right:4px}.rbtn{all:unset;cursor:pointer;font-size:.85rem;padding:7px 13px;border-radius:999px;border:1.5px solid var(--accent);color:#b4471a;background:#fff}.rbtn[aria-pressed=true]{background:var(--accent);color:#fff}.rbtn:focus-visible{outline:3px solid var(--ink)}
 .explorer{display:grid;grid-template-columns:230px minmax(0,1fr) 330px;gap:16px;margin:20px auto 8px}
 .layers{display:flex;flex-direction:column;gap:6px}
 .layers .cap{font-size:.78rem;color:var(--muted);margin:0 0 2px}
 .lbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:.86rem;line-height:1.25;transition:transform .15s,border-color .15s}
-.lbtn b{display:grid;place-items:center;min-width:34px;height:34px;border-radius:0;color:#fff;font-size:.85rem}
-.lbtn:hover{border-color:var(--blue)}
-.lbtn[aria-pressed=true]{border-color:var(--navy);background:var(--soft)}
+.lbtn b{display:grid;place-items:center;min-width:34px;height:34px;border-radius:8px;color:#fff;font-size:.85rem}
+.lbtn:hover{border-color:var(--teal);transform:translateX(3px)}
+.lbtn[aria-pressed=true]{border-color:var(--ink);box-shadow:0 4px 14px rgba(15,34,51,.14);background:var(--soft)}
 .lbtn:focus-visible{outline:3px solid var(--accent)}
 .lbtn.all b{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.stage{align-self:start;position:relative;border:1px solid var(--line);border-radius:0;background:#F6F8FA;overflow:hidden}
+.stage{align-self:start;position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(#f5faf9,#e9f2f0);overflow:hidden}
 .stage svg{display:block;width:100%;height:auto}
 .stage .tools{position:absolute;right:10px;top:10px;display:flex;gap:6px}
-.chip-btn{all:unset;cursor:pointer;font-size:.78rem;padding:6px 10px;border-radius:0;background:#fff;border:1px solid var(--line)}
+.chip-btn{all:unset;cursor:pointer;font-size:.78rem;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
 .chip-btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.stage .flag{position:absolute;left:10px;bottom:8px;font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.85);padding:2px 7px;border-radius:0}
+.stage .flag{position:absolute;left:10px;bottom:8px;font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.85);padding:2px 7px;border-radius:6px}
 .o{transition:opacity .25s}
 .o.dim{opacity:.16}
 .o.lit{filter:drop-shadow(0 0 4px rgba(31,122,115,.5))}
@@ -75,9 +73,9 @@ header nav a:hover{background:var(--soft)}
 .panel .who{color:var(--muted);font-size:.86rem;margin-bottom:8px}
 .panel p{margin:6px 0;font-size:.92rem}
 .chips{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
-.chip{font-size:.72rem;padding:3px 8px;border-radius:0;color:#fff;white-space:nowrap}
+.chip{font-size:.72rem;padding:3px 8px;border-radius:999px;color:#fff;white-space:nowrap}
 .tlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.tlist button{all:unset;cursor:pointer;font-size:.86rem;padding:8px 10px;border-radius:0;background:var(--soft);display:flex;gap:8px}
+.tlist button{all:unset;cursor:pointer;font-size:.86rem;padding:8px 10px;border-radius:8px;background:var(--soft);display:flex;gap:8px}
 .tlist button b{color:var(--accent)}
 .tlist button:hover{background:var(--teal-light)}
 .hint{font-size:.78rem;color:var(--muted)}
@@ -96,16 +94,23 @@ section.block.soft{background:var(--soft)}
 .stack{display:grid;grid-template-columns:1fr 54px;gap:8px}
 .stack .col{display:flex;flex-direction:column;gap:7px}
 .sl{all:unset;box-sizing:border-box;cursor:pointer;border-radius:var(--radius);padding:14px 16px;color:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center;transition:transform .15s}
-.sl:hover{filter:brightness(1.08)}
+.sl:hover{transform:translateX(4px)}
 .sl[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
 .sl small{opacity:.85;font-size:.78rem}
 .sl.side{writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center;padding:14px 8px}
-.sl.side:hover{transform:rotate(180deg)}
+.sl.side:hover{transform:rotate(180deg) translateX(4px)}
 .flowline{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:10px}
 .ecopanel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .ecopanel ul{margin:8px 0 0;padding-left:18px}
 .ecopanel li{margin:3px 0}
 /* thesis overview + sections */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:12px}
+.tcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:#fff;transition:border-color .15s,transform .15s}
+.tcard:hover{border-color:var(--teal);transform:translateY(-2px)}
+.tcard .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;margin-right:6px}
+.tcard.open .n{background:#fff;color:var(--muted);border:1.5px dashed var(--muted)}
+.tcard h4{font-size:.95rem;margin:8px 0 4px}
+.tcard span{font-size:.8rem;color:var(--muted)}
 article.thesis{padding:40px 0;border-top:1px dashed var(--line)}
 .th-head{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
 .th-head .num{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -119,7 +124,7 @@ article.thesis{padding:40px 0;border-top:1px dashed var(--line)}
 .meta a{cursor:pointer}
 .demo{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff}
 .demo-title{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.demo-title .try{background:var(--accent);color:#fff;font-weight:700;font-size:.75rem;padding:3px 9px;border-radius:0;letter-spacing:.05em}
+.demo-title .try{background:var(--accent);color:#fff;font-weight:700;font-size:.75rem;padding:3px 9px;border-radius:999px;letter-spacing:.05em}
 .demo-title h4{font-size:1.05rem}
 .illu{font-size:.76rem;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 .placeholder{border:2px dashed var(--line);border-radius:var(--radius);padding:24px;text-align:center;color:var(--muted);background:var(--soft)}
@@ -128,8 +133,8 @@ article.thesis{padding:40px 0;border-top:1px dashed var(--line)}
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px;margin-bottom:16px}
 .ctl label{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:4px}
 .ctl select,.ctl input[type=range]{width:100%}
-select{font:inherit;font-size:.9rem;padding:7px 8px;border:1px solid var(--line);border-radius:0;background:#fff}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:0;overflow:hidden;white-space:nowrap;max-width:100%}
+select{font:inherit;font-size:.9rem;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;white-space:nowrap;max-width:100%}
 .seg button{all:unset;cursor:pointer;padding:7px 11px;font-size:.82rem}
 .seg button[aria-pressed=true]{background:var(--teal);color:#fff}
 .val{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:700}
@@ -142,7 +147,7 @@ select{font:inherit;font-size:.9rem;padding:7px 8px;border:1px solid var(--line)
 .kpi.hi strong{color:#fff;font-size:1.6rem}
 .bars{margin-top:8px}
 .barrow{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:6px 0;font-size:.85rem}
-.bar{display:flex;height:26px;border-radius:0;overflow:hidden;background:var(--soft)}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--soft)}
 .bar span{height:100%}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
@@ -192,7 +197,7 @@ body.landing header.site{transform:translateY(-100%)}
 header.site{transition:transform .35s ease}
 .intro{position:relative;background:#fff}
 .intro-pin{position:sticky;top:0;height:var(--vh,100vh);overflow:hidden}
-.intro .media{position:absolute;z-index:1;overflow:hidden;background:#003359;will-change:left,top,width,height}
+.intro .media{position:absolute;z-index:1;overflow:hidden;background:#0d2a3a;will-change:left,top,width,height}
 .intro .media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 34%}
 .intro .media .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,51,.15) 0%,rgba(10,34,51,.25) 45%,rgba(10,34,51,.7) 100%)}
 .intro .media .logos{position:absolute;left:58%;top:50%;width:clamp(150px,19vw,270px);transform:translate(-50%,-50%);opacity:0}
@@ -209,7 +214,7 @@ header.site{transition:transform .35s ease}
 .personas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:540px}
 .pbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:.9rem;font-weight:600;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 .pbtn svg{flex:none;width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pbtn:hover,.pbtn:focus-visible{border-color:var(--navy)}
+.pbtn:hover,.pbtn:focus-visible{border-color:var(--teal);box-shadow:0 4px 14px rgba(15,34,51,.10)}
 .pbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .pbtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .pbtn[aria-pressed=true] svg{stroke:#fff}
@@ -217,7 +222,7 @@ header.site{transition:transform .35s ease}
 .gapbox .gk{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .gapbox p{margin:4px 0 0}
 .gapbox .draft{font-size:.72rem;color:var(--muted);margin-left:6px;font-weight:400;letter-spacing:0;text-transform:none}
-.rolepill{display:none;align-items:center;gap:6px;font-size:.8rem;padding:5px 10px;border-radius:0;background:var(--soft);color:var(--ink);white-space:nowrap}
+.rolepill{display:none;align-items:center;gap:6px;font-size:.8rem;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
 .rolepill.on{display:inline-flex}
 .rolepill button{all:unset;cursor:pointer;color:var(--teal);font-weight:600}
 /* ===== truck journey ===== */
@@ -236,18 +241,18 @@ header.site{transition:transform .35s ease}
 .jstep:last-child{min-height:48vh}
 .jstep.on{opacity:1}
 .jstep .lt{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.jstep .lt i{width:14px;height:14px;border-radius:0;display:inline-block}
+.jstep .lt i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .jstep h3{font-size:1.5rem;margin:8px 0 6px}
 .jstep .q{font-style:italic;color:var(--muted);margin:0 0 10px}
 .jstep p{margin:0 0 12px}
 .jstep .ts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-.jstep .ts a{font-size:.82rem;text-decoration:none;padding:5px 10px;border-radius:0;border:1px solid var(--line);color:var(--ink);background:#fff}
+.jstep .ts a{font-size:.82rem;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:#fff}
 .jstep .ts a.mine{border-color:var(--accent);background:var(--accent-soft)}
 .jstep .ts a:hover{border-color:var(--teal)}
-.jstep .yours{font-size:.85rem;color:#B5591B;margin:0 0 8px;display:none}
+.jstep .yours{font-size:.85rem;color:#b4471a;margin:0 0 8px;display:none}
 .jstep.mine .yours{display:block}
 .jstep .more{font-size:.85rem;cursor:pointer}
-.jstep .note{font-size:.85rem;color:var(--muted);background:var(--soft);border-radius:0;padding:8px 10px}
+.jstep .note{font-size:.85rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:8px 10px}
 /* ===== thesis pages as own views ===== */
 body.page #top,body.page main>section:not(#theses),body.page #theses .sec-head,body.page #tgrid{display:none}
 body.page article.thesis{display:none}
@@ -256,18 +261,18 @@ article.thesis{display:none}
 .pagebar{display:none}
 body.page .pagebar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 0}
 .pagebar a{font-size:.9rem;font-weight:600;text-decoration:none}
-.sharebtn{all:unset;cursor:pointer;font-size:.85rem;padding:7px 12px;border-radius:0;border:1px solid var(--line)}
+.sharebtn{all:unset;cursor:pointer;font-size:.85rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
 .sharebtn:hover{border-color:var(--teal)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .facts div{background:var(--soft);border-radius:var(--radius);padding:12px 14px;font-size:.9rem}
 .facts b{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.tbc{font-size:.72rem;font-weight:600;color:#B5591B;background:var(--accent-soft);padding:2px 8px;border-radius:0;margin-left:6px;vertical-align:middle}
-.logopanel{margin-top:24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:#003359;border-radius:var(--radius);padding:22px 28px;color:#cfe0ea;font-size:.88rem}
+.tbc{font-size:.72rem;font-weight:600;color:#b4471a;background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.logopanel{margin-top:24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:#0d2a3a;border-radius:var(--radius);padding:22px 28px;color:#cfe0ea;font-size:.88rem}
 .logopanel img{width:200px;height:auto}
 .logopanel p{margin:0;max-width:520px}
 @media (max-width:900px){
   .jgrid{grid-template-columns:1fr;gap:0}
-  .jstage{top:58px;z-index:5;padding:12px 12px 8px;border-radius:0;border-bottom:1px solid var(--line)}
+  .jstage{top:58px;z-index:5;padding:12px 12px 8px;border-radius:0 0 var(--radius) var(--radius);box-shadow:0 6px 14px rgba(15,34,51,.08)}
   .jstep{min-height:auto;padding:28px 0 28px;opacity:1}
   .personas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts{grid-template-columns:1fr}
@@ -277,10 +282,10 @@ body.page .pagebar{display:flex;justify-content:space-between;align-items:center
 @media (prefers-reduced-motion:reduce){#truckG,.slot rect.fill,header.site{transition:none}}
 
 /* ===== v3: role routes, loading animation, pictogram pins, thesis pages ===== */
-#journey{--role:#0065BD}
+#journey{--role:#0F766E}
 .jswitch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0}
 .jswitch span{font-size:.8rem;color:var(--muted);margin-right:4px}
-.jswitch button{all:unset;cursor:pointer;font-size:.82rem;padding:6px 12px;border-radius:0;border:1px solid var(--line);background:#fff}
+.jswitch button{all:unset;cursor:pointer;font-size:.82rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
 .jswitch button[aria-pressed=true]{background:var(--role);border-color:var(--role);color:#fff}
 .jswitch button:focus-visible{outline:2px solid var(--ink)}
 #journey .eyebrow{color:var(--role)}
@@ -304,7 +309,7 @@ body.page .pagebar{display:flex;justify-content:space-between;align-items:center
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes road{to{stroke-dashoffset:-72}}
 @keyframes bump{0%,100%{transform:translateY(0)}30%{transform:translateY(-2px)}60%{transform:translateY(1px)}}
-.jstep .cargo{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;margin:0 0 10px;padding:6px 12px 6px 6px;border-radius:0;background:var(--soft)}
+.jstep .cargo{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;margin:0 0 10px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--soft)}
 .ci{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;flex:none}
 .ci svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .jstep .ts a{display:inline-flex;align-items:center;gap:6px}
@@ -320,23 +325,26 @@ body.page .pagebar{display:flex;justify-content:space-between;align-items:center
 .pin button svg{width:15px;height:15px;fill:none;stroke:var(--teal);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .pin button:hover,.pin button:focus-visible{transform:scale(1.15)}
 .pin button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.pin .tip{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.74rem;font-weight:600;padding:4px 9px;border-radius:0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.pin .tip{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.74rem;font-weight:600;padding:4px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .pin:hover .tip,.pin:focus-within .tip,.pin.active .tip{opacity:1}
 .pin.active button{background:var(--teal)}.pin.active button svg{stroke:#fff}
 .pin.dim{opacity:.25}
-.tlist button b.ic{display:inline-grid;place-items:center}
+.tlist button b.ic,.tcard .n{display:inline-grid;place-items:center}
 .tlist button b.ic svg{width:14px;height:14px;fill:none;stroke:var(--teal);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.foryou{display:inline-block;font-style:normal;font-size:.7rem;font-weight:700;color:#B5591B;background:var(--accent-soft);padding:2px 8px;border-radius:0;margin-left:6px}
+.tcard .n svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tcard .n{background:var(--teal)}
+.tcard.mine{border-color:var(--role-c,#F06A28);box-shadow:0 0 0 1px var(--role-c,#F06A28)}
+.foryou{display:inline-block;font-style:normal;font-size:.7rem;font-weight:700;color:#b4471a;background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px}
 /* thesis pages */
 .tp-head{display:flex;gap:16px;align-items:flex-start}
-.tp-icon{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:0;background:var(--teal)}
+.tp-icon{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:var(--teal)}
 .tp-icon svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tp-head .num{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .tp-head h3{font-size:clamp(1.25rem,2.2vw,1.7rem);margin:6px 0}
 .tp-head .who{color:var(--muted)}.tp-head .who a{cursor:pointer}
 .tp-about{max-width:820px}
-.tp-nav{position:sticky;top:58px;z-index:6;display:flex;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.96);padding:10px 0;margin:18px 0 0;border-bottom:1px solid var(--line)}
-.tp-nav button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;padding:7px 14px 7px 7px;border-radius:0;border:1px solid var(--line);background:#fff}
+.tp-nav{position:sticky;top:58px;z-index:6;display:flex;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);padding:10px 0;margin:18px 0 0;border-bottom:1px solid var(--line)}
+.tp-nav button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid var(--line);background:#fff}
 .tp-nav button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem}
 .tp-nav button:hover{border-color:var(--teal)}
 .tp-guide{font-size:.88rem;color:var(--muted);background:var(--soft);border-radius:var(--radius);padding:10px 14px;margin:14px 0 18px}
@@ -348,137 +356,25 @@ body.page .pagebar{display:flex;justify-content:space-between;align-items:center
 .tp-h h4{font-size:1.05rem}
 .tp-sec .guide{font-size:.82rem;color:var(--muted);font-style:italic;margin:6px 0 12px}
 .tstack{display:flex;flex-direction:column;gap:4px}
-.tl{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:.84rem;padding:6px 10px;border-radius:0;background:var(--soft);color:var(--muted)}
+.tl{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:.84rem;padding:6px 10px;border-radius:8px;background:var(--soft);color:var(--muted)}
 .tl.on{color:#fff;font-weight:600}
 .tl small{flex-basis:100%;font-weight:400;opacity:.9}
 .stk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stk div{display:flex;align-items:center;gap:10px;font-size:.88rem;background:var(--soft);border-radius:0;padding:8px 10px}
+.stk div{display:flex;align-items:center;gap:10px;font-size:.88rem;background:var(--soft);border-radius:10px;padding:8px 10px}
 .stk .ci{background:var(--teal)}
 .ifc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
-.ifc div{background:var(--soft);border-radius:0;padding:12px;font-size:.9rem}
+.ifc div{background:var(--soft);border-radius:10px;padding:12px;font-size:.9rem}
 .ifc div.out{background:var(--teal-light)}
-.ifc small{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.ifc small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .ifc .arr{align-self:center;font-size:1.4rem;color:var(--teal);font-weight:700}
 .lk{display:flex;flex-direction:column;gap:8px}
-.lk a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--text);padding:8px 10px;border-radius:0;background:var(--soft)}
+.lk a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--text);padding:8px 10px;border-radius:10px;background:var(--soft)}
 .lk a:hover{background:var(--teal-light)}
 .lk b{display:block;color:var(--ink);font-size:.9rem}
 .lk small{color:var(--muted);font-size:.8rem}
 .tp-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;font-weight:600}
 .tp-foot a{text-decoration:none}
 @media (max-width:900px){.tp-grid{grid-template-columns:1fr}.stk{grid-template-columns:1fr}.ifc{grid-template-columns:1fr}.ifc .arr{transform:rotate(90deg);justify-self:center}}
-
-/* ===== GlobalDrive look (15.12.): slide-master style instead of rounded cards and pills ===== */
-h1,h2,h3,h4{color:#000}
-.sec-head,.intro .htext{display:flex;flex-direction:column}
-.sec-head h2{order:1;margin:0;font-size:clamp(1.5rem,2.6vw,2.1rem)}
-.sec-head .eyebrow{order:2}
-.sec-head>p{order:3;margin-top:12px}
-.sec-head .jswitch{order:4}
-.eyebrow,#journey .eyebrow{font-size:clamp(1.1rem,1.9vw,1.5rem);font-weight:400;letter-spacing:0;text-transform:none;color:var(--blue);margin:2px 0 0;line-height:1.25}
-.intro .htext h1{order:1;margin:0 0 4px}
-.intro .htext .eyebrow{order:2;margin-bottom:18px}
-.intro .htext .lead{order:3}
-.intro .htext .personas{order:4}
-.intro .htext .gapbox{order:5}
-.intro .land .k{letter-spacing:0;text-transform:none;font-size:1rem;opacity:.95}
-.intro .land .t{font-weight:700;letter-spacing:0}
-.intro .media .shade{background:linear-gradient(180deg,rgba(0,51,89,.12) 0%,rgba(0,51,89,.22) 45%,rgba(0,51,89,.72) 100%)}
-header.site{background:#fff;border-bottom:1px solid var(--line)}
-.logo{color:#000}
-.logo i{width:5px;height:24px;background:var(--blue)}
-header nav a{font-weight:400}
-header nav a:hover{background:transparent;color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue)}
-.btn{border:1px solid var(--navy);color:var(--navy);font-weight:700}
-.btn.primary{background:var(--navy);color:#fff}
-.btn:hover{filter:none;background:var(--soft)}.btn.primary:hover{background:var(--blue-dark)}
-.pbtn{border-color:var(--line)}.pbtn svg{stroke:var(--blue)}
-.pbtn[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
-.gapbox .gk{letter-spacing:0;text-transform:none;color:var(--navy);font-size:.88rem}
-.gapbox .draft{color:var(--muted)}
-.rolepill{background:var(--soft);color:var(--navy)}
-.rolepill button{color:var(--blue)}
-section.block{border-top:0}
-/* journey */
-.jswitch button{border-color:var(--line)}
-.jstage{background:var(--soft)}
-.jstep .lt{letter-spacing:0;text-transform:none;font-size:.88rem;color:var(--navy)}
-.jstep h3{font-size:1.4rem}
-.jstep .cargo{background:var(--soft)}
-.jstep .ts a{border-color:var(--line)}
-.jstep .ts a.mine{border-color:var(--accent);background:var(--accent-soft)}
-.tlabel{letter-spacing:0;text-transform:none;font-size:13px;fill:var(--navy)}
-/* depot explorer */
-.lbtn{border-color:var(--line)}
-.panel{padding:0 18px 18px;border-color:var(--line)}
-.panel .tag{display:block;margin:0 -18px 14px;padding:9px 18px;background:var(--navy);color:#fff;font-size:.9rem;letter-spacing:0;text-transform:none}
-.panel h3{margin-top:0}
-.tlist button{background:var(--soft)}
-.tlist button b{color:var(--navy)}
-.tlist button:hover{background:var(--blue-light)}
-.chip-btn{border-color:var(--navy);color:var(--navy);font-weight:700}
-.chip-btn[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
-.stage .flag{background:#fff}
-.pin button{box-shadow:0 1px 4px rgba(0,51,89,.35)}
-.pin button svg{stroke:var(--navy)}
-.pin.active button{background:var(--navy)}
-.pin .tip{background:var(--navy)}
-/* theses: card grid with a filter bar */
-.tfilter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
-.tfilter .cap{font-size:.85rem;color:var(--muted);margin-right:4px}
-.tfilter button{all:unset;box-sizing:border-box;cursor:pointer;font-size:.86rem;padding:7px 12px;border:1px solid var(--line);background:#fff;color:var(--text)}
-.tfilter button b{font-weight:700;color:var(--blue);margin-left:6px}
-.tfilter button:hover{border-color:var(--navy)}
-.tfilter button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.tfilter button[aria-pressed=true] b{color:#cfe0ee}
-.tfilter button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.tfilter button.route{border-color:var(--accent)}
-.tfilter button.route[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
-.tfilter .count{font-size:.85rem;color:var(--muted);margin-left:auto}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:12px}
-.tcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);padding:14px;background:#fff;transition:opacity .15s,border-color .15s,background .15s}
-.tcard[hidden]{display:none}
-.tcard:hover,.tcard:focus-visible{border-color:var(--navy);outline:none}
-.tcard .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);margin-right:6px;vertical-align:middle}
-.tcard .n svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tcard .lab{font-size:.8rem;color:var(--muted)}
-.tcard h4{font-size:.95rem;margin:8px 0 4px;color:#000}
-.tcard .who{font-size:.8rem;color:var(--muted)}
-.tcard .grp{display:block;margin-top:8px;font-size:.76rem;color:var(--blue)}
-.tgrid.hl .tcard{opacity:.38}
-.tgrid.hl .tcard.cur,.tgrid.hl .tcard.lnk{opacity:1}
-.tcard.cur{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-.tcard.lnk{border-color:var(--blue);background:var(--blue-light)}
-.tcard.mine{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.foryou{display:inline-block;font-style:normal;font-size:.72rem;font-weight:700;color:#fff;background:var(--accent);padding:2px 8px;margin-left:6px}
-.tbc{color:var(--accent);background:var(--accent-soft);white-space:nowrap}
-/* thesis pages */
-.tp-icon{background:var(--navy)}
-.tp-head .num{color:var(--blue);letter-spacing:0;text-transform:none;font-size:.92rem}
-.kq{background:var(--soft)}.kq b{color:var(--blue)}
-.tp-nav button{border-color:var(--line)}
-.tp-nav button b{background:var(--blue)}
-.tp-nav button:hover{border-color:var(--navy)}
-.tp-sec{padding:0 0 16px;border-color:var(--line)}
-.tp-sec>*:not(.tp-h){margin-left:16px;margin-right:16px}
-.tp-h{background:var(--navy);padding:9px 16px;margin-bottom:12px}
-.tp-h h4{color:#fff;font-size:1rem}
-.tp-h span{background:var(--blue)}
-.tp-sec .guide{font-style:normal}
-.stk .ci,.ti{background:var(--blue)}
-.ifc div.out{background:var(--blue-light)}
-.ifc .arr{color:var(--blue)}
-.lk a:hover{background:var(--blue-light)}
-.demo{border-color:var(--line)}
-.demo-title .try{background:var(--navy);letter-spacing:0}
-.kpi.hi{background:var(--navy)}.kpi.hi small{color:#cfe0ee}
-.seg button[aria-pressed=true]{background:var(--navy)}
-.val{color:var(--blue)}
-/* team and footer */
-.member{border-color:var(--line)}
-.logopanel{background:var(--navy)}
-footer{border-top:2px solid var(--navy);color:var(--text)}
-@media (max-width:760px){.tfilter{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tfilter button{flex:none}.tfilter .count{display:none}}
 </style>
 </head>
 <body>
@@ -539,18 +435,17 @@ footer{border-top:2px solid var(--navy);color:var(--text)}
 
 <section class="block" id="theses"><div class="wrap">
   <div class="sec-head">
-    <div class="eyebrow">Four missing pieces around the electric truck</div>
+    <div class="eyebrow">Research</div>
     <h2>Nine theses, one network</h2>
     <p id="thesesIntro"></p>
   </div>
-  <div class="tfilter" id="tFilter" role="group" aria-label="Filter the theses"></div>
   <div class="tgrid" id="tgrid"></div>
   <div class="pagebar wrap" style="padding-left:0;padding-right:0"><a href="#theses" id="backAll">← All theses</a><button class="sharebtn" id="shareBtn">Copy link to this thesis</button></div><div id="thesisPages"></div>
 </div></section>
 
 <section class="block soft" id="team"><div class="wrap">
   <div class="sec-head">
-    <div class="eyebrow">Munich and Stockholm, with TRATON, MAN and Scania</div>
+    <div class="eyebrow">People</div>
     <h2>Team and partners</h2>
     <p>Nine students from Munich and Stockholm built this project together.</p>
   </div>
@@ -579,7 +474,7 @@ const LAYERS=[
   d:"The information that flows between companies and systems. Which data are needed in real time, how are they exchanged securely, and what is information actually worth for decisions?",
   covers:["Real-time information flows and system architecture","Data sharing between fleets and charging providers","Cybersecurity","Value of information"],
   scene:"The data links, the cloud and the control office."},
- {id:2,name:"Data Acquisition & Processing",q:"What is measured and decided on board?",color:"var(--L2)",dark:true,
+ {id:2,name:"Data Acquisition & Processing",q:"What is measured and decided on board?",color:"var(--L2)",
   d:"Sensors, connectivity and computing on vehicles, cargo units and infrastructure. This layer decides which data exist at all and which decisions can be made locally when the connection to the cloud is weak.",
   covers:["Trucks and cargo units as sensor platforms","Edge vs. cloud decision making","Battery and energy state monitoring","Connectivity under uncertainty"],
   scene:"The radio mast, the depot's edge server and the trucks' own sensors."},
@@ -617,7 +512,7 @@ const THESES_RAW=[
   q:"Where do charging sites have to be, and how big, if trucks drive day and night?",
   about:"Today's charging plans follow the driver: chargers sit where drivers take their breaks. Driverless trucks charge when it suits the battery and the electricity price, around the clock. The thesis asks how this changes the location, size and use of charging sites.",
   links:[1,8],demo:"luis"},
- {n:3,who:"Damian Loh Jun Liang",icon:"depot",label:"Depot energy",stake:"Depot & hub operators · CPOs · Fleet operators",iface:"Reservations, own tour plans → charge point allocation, power, storage use",uni:"TUM",title:"Shared private charging at logistics depots: optimised depot energy management including third-party vehicles",at:[22.3,13.2,3.2],layers:[1,4,5],place:"Depot A with PV roof, stationary battery and a visiting truck",
+ {n:3,who:"Damian Loh Jun Liang",icon:"depot",label:"Depot energy",stake:"Depot & hub operators · CPOs · Fleet operators",iface:"Reservations, own tour plans → charge point allocation, power, storage use",uni:"TUM",title:"Shared private charging at logistics depots: optimised depot energy management including third-party vehicles",at:[22.8,12.6,3.4],layers:[1,4,5],place:"Depot A with PV roof, stationary battery and a visiting truck",
   q:"How should a depot run PV, battery, grid and chargers when outside trucks may charge there too?",
   about:"Depots already have chargers, a grid connection and often a PV roof. Opening them to third-party trucks could pay for the investment, but it also adds load at the wrong time. The thesis optimises the depot's energy management with visiting vehicles included.",
   links:[4,2],demo:"damian"},
@@ -637,23 +532,14 @@ const THESES_RAW=[
   q:"What makes freight companies start, or stop, sharing data with each other, and which policies speed it up?",
   about:"Many ideas in this project only work if companies share data. The thesis builds a system dynamics model of how data sharing between organisations grows or stalls in electrified road freight, which drivers and barriers matter, and how policy interventions change the path.",
   links:[4,5],demo:"placeholder",idea:"Policy sliders (e.g. subsidy, common data standard): watch the share of firms that share data grow or stall over the years."},
- {n:8,who:"Yiqun Cui",icon:"stop",label:"Charging stop",stake:"Fleet operators · CPOs",iface:"SOC, ETA, queues → station, charge amount, departure",uni:"KTH",title:"Online charging and speed planning for an electric truck with nonlinear charging and battery degradation",at:[39.2,17.2,3.2],layers:[1,2,4],place:"The second charging site along the motorway",
+ {n:8,who:"Yiqun Cui",icon:"stop",label:"Charging stop",stake:"Fleet operators · CPOs",iface:"SOC, ETA, queues → station, charge amount, departure",uni:"KTH",title:"Online charging and speed planning for an electric truck with nonlinear charging and battery degradation",at:[39.2,18.2,3.3],layers:[1,2,4],place:"The second charging site along the motorway",
   q:"While driving, when should an electric truck charge, for how long, and how fast should it drive in between?",
   about:"Charging slows down as the battery fills, and fast charging wears the battery. The thesis plans charging stops and driving speed online, during the trip, taking the nonlinear charging curve and battery degradation into account.",
   links:[1,2],demo:"placeholder",idea:"Slider for the length of a charging stop: watch the nonlinear charging curve, the battery wear and the best speed for the next leg change."},
  {n:9,who:"Maika Edberg",icon:"resilience",label:"Resilient corridor",stake:"Public sector · CPOs · Grid & energy",iface:"Disruption scenarios → robust station locations and capacities",uni:"KTH",title:"Learning-enabled planning for resilient electric freight corridors",tbc:true,at:[3,29.6,0.6],layers:[3,4],place:"The corridor as a whole; exact place in the scene to confirm",
   q:"Where and how big must charging stations along a corridor be so that freight keeps moving when parts of the network fail?",about:"A failed charging site or a closed road can break an electric freight corridor. The thesis uses learning-enabled planning to find station locations and capacities that stay robust under such disruptions. Working title and text from the Package C overview, to be confirmed by the author.",links:[],demo:"placeholder",idea:"Switch off a charging site and watch which trips still work and where trucks queue."}
 ];
-// links as in the Package C slides (raw numbers: 1 Jonas, 2 Luis, 3 Damian, 4 Thomas, 5 Theresa, 6 Alexandra, 7 Hesam, 8 Yiqun, 9 Maika)
-const LINKS_RAW=[[1,2],[2,9],[2,4],[2,3],[4,3],[3,8],[9,8],[8,6],[6,5],[5,7],[4,7]];
-THESES_RAW.forEach(t=>{t.links=LINKS_RAW.filter(l=>l.includes(t.n)).map(l=>l[0]===t.n?l[1]:l[0])});
-// four missing pieces around the electric truck (Package C)
-const GROUPS=[{k:"truck",t:"The right truck",q:"What does the truck itself need?"},
- {k:"charging",t:"Charging infrastructure",q:"Where, how much and for whom is charging built?"},
- {k:"coord",t:"Coordination in operation",q:"Who decides what, when and where?"},
- {k:"share",t:"Shared knowledge and rules",q:"What do firms share, and who gains?"}];
-const GROUP_OF={1:"truck",2:"charging",9:"charging",4:"charging",3:"charging",8:"coord",6:"coord",5:"share",7:"share"};
-THESES_RAW.forEach(t=>t.group=GROUP_OF[t.n]);
+const LINKS_RAW=[[3,4],[1,2],[2,3],[5,3],[6,7],[6,1],[2,8],[1,8]];
 // display order: TUM and KTH alternate (old numbers in new order)
 const ORDER=[5,6,1,8,2,9,3,7,4];
 const NEWN={};ORDER.forEach((o,i)=>NEWN[o]=i+1);
@@ -693,22 +579,17 @@ const wheelsY=(y,xs)=>xs.map(xc=>`<polygon points="${ringY(y,xc,0.3,0.3)}" fill=
 // semi-trailer heading +y (side x+w visible) with optional cab-less aerodynamic tractor
 function trailerY(x,y,len,col,g,opt={}){const w=1.3;
   box(x,y,0.55,w,len,2.1,col,g,{bias:opt.bias||2,decor:()=>wheelsX(x+w,[y+0.5,y+1.2,y+1.9])+(opt.logo?fX(x+w+0.001,y+1.2,y+len-1.2,1.3,2.1,opt.logo,'opacity=".9"'):"")});
-  if(opt.cab){const y0=y+len+0.1;box(x,y0,0.3,w,1.6,2.3,opt.cab,g,{bias:(opt.bias||2)+0.3,decor:()=>fY(y0+1.601,x+0.1,x+w-0.1,1.45,2.4,"#2d3a44")+fY(y0+1.602,x+0.16,x+w-0.16,1.52,2.33,"#9fc4d4")+fX(x+w+0.001,y0+0.9,y0+1.45,1.45,2.25,"#9fc4d4")+wheelsX(x+w+0.01,[y0+0.35,y0+1.25])})}
   if(opt.tractor){const y0=y+len+0.1;prism(x,w,[[y0,0.3],[y0+1.6,0.3],[y0+1.6,0.6],[y0+1.05,1.55],[y0,1.85]],opt.tractor,g,x+y0+(opt.bias||2)+0.3,()=>wheelsX(x+w+0.01,[y0+0.4,y0+1.25])+(opt.stripe?sg([x+w+0.02,y0+0.1,1.0],[x+w+0.02,y0+1.45,0.85],`stroke="${opt.stripe}" stroke-width="3"`):""));shadow(x,y0,w,1.6,1.8,g)}}
 // semi-trailer docked along x (side y+d visible), rear at x0 against the hall
-function trailerX(x0,y,len,col,g){box(x0,y,0.55,len,1.3,2.1,col,g,{decor:()=>wheelsY(y+1.3,[x0+0.6,x0+1.3,x0+2.0])+sg([x0+len-0.8,y+1.3,0],[x0+len-0.8,y+1.3,0.55],'stroke="#56616b" stroke-width="2"')})}
-// complete semi-truck heading +x: trailer (rear at x0) and a cab with windscreen at the front
-function truckX(x0,y,len,col,cab,g){const d=1.3,cx=x0+len+0.1;
-  box(x0,y,0.55,len,d,2.1,col,g,{decor:()=>wheelsY(y+d,[x0+0.6,x0+1.3,x0+2.0])});
-  box(cx,y,0.3,1.6,d,2.3,cab,g,{decor:()=>fX(cx+1.601,y+0.1,y+d-0.1,1.45,2.4,"#2d3a44")+fX(cx+1.602,y+0.16,y+d-0.16,1.52,2.33,"#9fc4d4")+fY(y+d+0.001,cx+0.9,cx+1.45,1.45,2.25,"#9fc4d4")+wheelsY(y+d,[cx+0.35,cx+1.25])})}
-function charger(x,y,g,col="#0065BD"){box(x,y,0,.7,.7,1.7,col,g,{decor:()=>fX(x+.701,y+.12,y+.58,1.0,1.45,"#0b1d26")+fX(x+.702,y+.18,y+.52,1.08,1.37,"#98C6EA",'opacity=".8"')+fX(x+.701,y+.08,y+.62,1.62,1.7,"#eef3f8")})}
+function trailerX(x0,y,len,col,g){box(x0,y,0.55,len,1.3,2.1,col,g,{decor:()=>wheelsY(y+1.3,[x0+len-0.6,x0+len-1.3,x0+len-2.0])+`<polygon points="${pts([P(x0+len,y,1.4),P(x0+len,y+1.3,1.4),P(x0+len,y+1.3,0.55),P(x0+len,y,0.55)])}" fill="#59636b"/>`})}
+function charger(x,y,g,col="#0F766E"){box(x,y,0,.7,.7,1.7,col,g,{decor:()=>fX(x+.701,y+.12,y+.58,1.0,1.45,"#0b1d26")+fX(x+.702,y+.18,y+.52,1.08,1.37,"#5fe0d0",'opacity=".8"')+fX(x+.701,y+.08,y+.62,1.62,1.7,"#e9f3f2")})}
 function tree(x,y,r=0.9){shadow(x-0.3,y-0.3,0.6,0.6,2.2,"base");add(x+y+0.5,"base",()=>{const t=P(x,y,0),c=P(x,y,1.2+r);return `<line x1="${t[0]}" y1="${t[1]}" x2="${t[0]}" y2="${c[1]+r*S*.4}" stroke="#6b4f35" stroke-width="3"/><circle cx="${c[0]}" cy="${c[1]}" r="${r*S}" fill="url(#gTree)"/>`})}
 function lamp(x,y,g="base"){add(x+y+0.4,g,()=>{const a=P(x,y,0),b=P(x,y,3.2),c=P(x+0.5,y,3.2);return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#56616b" stroke-width="1.6"/><line x1="${b[0]}" y1="${b[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#56616b" stroke-width="1.6"/><circle cx="${c[0]}" cy="${c[1]+1.5}" r="2.2" fill="#fff6c8"/>`})}
 // boom barrier: post at (x,y), arm along +y over length L
 function barrier(x,y,L,g){box(x-0.15,y-0.15,0,0.3,0.3,1.1,"#e6e9ec",g,{bias:0.2});add(x+y+L+0.6,g,()=>{let s="";const n=8;for(let i=0;i<n;i++)s+=sg([x,y+L*i/n,1.0],[x,y+L*(i+1)/n,1.0],`stroke="${i%2?"#ffffff":"#d62828"}" stroke-width="3.4" stroke-linecap="butt"`);return sg([x,y,1.0],[x,y+L,1.0],'stroke="#0b2030" stroke-opacity=".25" stroke-width="5"')+s})}
 function fenceLine(a,b,g="base"){add(-400,g,()=>{let s=sg([a[0],a[1],0.75],[b[0],b[1],0.75],'stroke="#7d8a94" stroke-width="1"')+sg([a[0],a[1],0.35],[b[0],b[1],0.35],'stroke="#7d8a94" stroke-width=".6"');const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<=L;t+=1.2){const u=a[0]+(b[0]-a[0])*t/L,v=a[1]+(b[1]-a[1])*t/L;s+=sg([u,v,0],[u,v,0.8],'stroke="#7d8a94" stroke-width="1.1"')}return s})}
 // lattice radio tower with antenna panels
-function tower(cx,cy,H,g,key){shadow(cx-0.6,cy-0.6,1.2,1.2,H*0.5,g);add(key!=null?key:cx+cy+0.8,g,()=>{const b=0.7,t=0.18,L=(z)=>b+(t-b)*z/H;let s="";const corner=(z,sx,sy)=>[cx+sx*L(z),cy+sy*L(z),z];
+function tower(cx,cy,H,g){shadow(cx-0.6,cy-0.6,1.2,1.2,H*0.5,g);add(cx+cy+0.8,g,()=>{const b=0.7,t=0.18,L=(z)=>b+(t-b)*z/H;let s="";const corner=(z,sx,sy)=>[cx+sx*L(z),cy+sy*L(z),z];
   const C=[[-1,-1],[1,-1],[1,1],[-1,1]],st='stroke="#56616b" stroke-width="1.3"',th='stroke="#7b868f" stroke-width=".7"';
   C.forEach(([a,c])=>s+=sg(corner(0,a,c),corner(H,a,c),st));
   for(let z=0;z<H-0.5;z+=1.3){const z2=Math.min(H,z+1.3);
@@ -726,22 +607,21 @@ flat(31.25,0,.08,31.5,"#ffffff","road",.01);flat(35.65,0,.08,31.5,"#ffffff","roa
 // yards
 flat(5,7,23,13,"url(#gYard)","base",.01);
 flat(5,21.5,23,8,"url(#gYard)","base",.01);
-flat(18.5,19.6,8,2.2,"#F2E2D5","shared",.015);
+flat(18.5,19.6,8,2.2,"#cfe2dc","shared",.015);
 for(let i=0;i<6;i++) flat(19+i*1.5,19.75,.06,1.9,"#ffffff","shared",.02);
 flat(27,9,4,2,"url(#gAsph)","base",.01);flat(27,24,4,2,"url(#gAsph)","base",.01);
-[7.1,9.0,12.3,14.2].forEach(y=>flat(19.1,y,6.6,.06,"#ffffff","base",.02));   // two charging bays
-flat(25.85,7.2,1.0,11.0,"#e1e8ef","charger",.015);   // charging strip
+for(let i=0;i<5;i++) flat(19.5,7.9+i*2.4,5.1,.06,"#ffffff","base",.02);   // truck bays
 for(let i=0;i<5;i++) flat(18.5,22.6+i*1.9,3.2,.06,"#ffffff","base",.02);
 // external charging sites
 flat(36.5,2,5.2,10,"url(#gAsph)","pubcharge",.01);
-flat(36.8,14.3,4.8,7.4,"url(#gAsph)","pubcharge",.01);
+flat(36.8,15.8,4.8,5.4,"url(#gAsph)","pubcharge",.01);
 for(let i=0;i<4;i++) flat(36.9,2.6+i*2.8,4.6,.06,"#ffffff","pubcharge",.02);
 flat(0,28.5,7,3,"#cfdcc8","base",.01);
 // fences and gates
-fenceLine([5,6.8],[28.2,6.8]);fenceLine([4.8,29.6],[28.2,29.6]);fenceLine([4.8,7],[4.8,29.6]);fenceLine([28.2,11.2],[28.2,23.8]);fenceLine([28.2,6.8],[28.2,8.8]);fenceLine([28.2,26.2],[28.2,29.6]);
+fenceLine([5,6.8],[27,6.8]);fenceLine([4.8,7],[4.8,29.6]);fenceLine([28.2,11.2],[28.2,23.8]);fenceLine([28.2,6.8],[28.2,8.8]);fenceLine([28.2,26.2],[28.2,29.6]);
 // trees and lamps
 [[1.5,2.5],[3.2,1.2],[1.2,5.5],[29.5,2],[28.8,4.6],[42.2,14],[42.3,23.5],[42.2,28.5],[38.5,29.8],[29.6,30.4],[1.2,18],[1.4,21.5],[10,30.6],[14,30.7]].forEach(([x,y])=>tree(x,y,0.85));
-lamp(12.5,20.3);lamp(27.5,11.7);lamp(26.8,27);lamp(37,13.2,"pubcharge");
+lamp(12.5,20.3);lamp(26.8,14.5);lamp(26.8,27);lamp(37,13.2,"pubcharge");
 
 // ---------- depot A: hall with dock doors, PV roof ----------
 box(6,9,0,12,10,4.2,"#e4e7e9","building",{top:"#f1f3f4",right:"#e2e5e7",left:"#c3c9cd",decor:()=>{let s="";
@@ -757,55 +637,55 @@ box(6,9,0,12,10,4.2,"#e4e7e9","building",{top:"#f1f3f4",right:"#e2e5e7",left:"#c
 // dock canopy strip
 box(18,9.5,2.95,0.9,9.3,0.15,"#d5dde2","ramp",{bias:0.5,noShadow:true});
 // docked trailers (Theresa's ramps)
-trailerX(18.3,10.15,4.6,"#ffffff","ramp");trailerX(18.3,14.75,4.6,"#e9edf0","ramp");
+trailerX(18.3,10.15,5.4,"#ffffff","ramp");trailerX(18.3,14.75,5.4,"#e9edf0","ramp");
 // battery storage container and edge server cabinet
 box(21,16.6,0,3.2,1.4,1.5,"#8dbba9","battery",{decor:()=>{let s="";for(let x=21.2;x<24.1;x+=0.35)s+=sg([x,18.001,0.1],[x,18.001,1.4],'stroke="#6a9a87" stroke-width=".6"');return s+fY(18.002,23.2,23.9,0.6,1.1,"#ffffff")}});
-box(19.6,18.3,0,.9,.9,1.3,"#3070B3","edge",{decor:()=>fX(19.501+1,18.4,19.1,0.2,1.2,"#003359")+fX(20.502,18.45,19.05,0.9,1.05,"#98C6EA")});
+box(19.6,18.3,0,.9,.9,1.3,"#2A8C8C","edge",{decor:()=>fX(19.501+1,18.4,19.1,0.2,1.2,"#1d5f62")+fX(20.502,18.45,19.05,0.9,1.05,"#7ff0e0")});
 // depot A chargers + own trucks at the chargers
-[7.7,12.9,15.3,17.5].forEach(y=>charger(26.0,y,"charger"));
-truckX(19.3,7.4,4.6,"#ffffff","#0065BD","truck");   // own truck charging
+for(let i=0;i<4;i++) charger(25,8.2+i*2.4,"charger");
+box(20.6,8.1,0.55,4.2,1.3,2.1,"#ffffff","truck",{decor:()=>wheelsY(9.4,[21.2,21.9,24.0])});
 // office / control building with gate and barrier
 box(0.5,10,0,4,5,3.6,"#e6eaed","office",{top:"#cfd6db",decor:()=>{let s="";for(let z=0.6;z<3.4;z+=1.0){for(let y=10.3;y<14.8;y+=0.8)s+=fX(4.501,y,y+0.55,z,z+0.6,"#bfe3ea",'opacity=".85"');for(let x=0.8;x<4.4;x+=0.8)s+=fY(15.001,x,x+0.55,z,z+0.6,"#a9d6df",'opacity=".85"')}return s}});
-box(28.5,7.3,0,1.2,1.2,1.6,"#e8edf0","base",{top:"#005293",decor:()=>fX(29.701,7.5,8.3,0.7,1.35,"#9fd3e0")+fY(8.501,28.7,29.5,0.7,1.35,"#9fd3e0")});
+box(28.5,7.3,0,1.2,1.2,1.6,"#e8edf0","base",{top:"#1D6273",decor:()=>fX(29.701,7.5,8.3,0.7,1.35,"#9fd3e0")+fY(8.501,28.7,29.5,0.7,1.35,"#9fd3e0")});
 barrier(28.6,8.9,2.1,"base");barrier(28.6,23.9,2.1,"base");
-// visiting truck (third party) charging at depot A
-truckX(19.3,12.6,4.6,"#eef1f4","#E37222","truck3");
+// visiting truck (third party) waiting at the gate
+box(20.6,12.9,0.55,4.2,1.3,2.1,"#c3d1da","truck3",{decor:()=>wheelsY(14.2,[21.2,21.9,24.0])+fY(14.201,21.2,24.2,1.3,2.3,"#93a9b7")});
 // ---------- depot B (neighbour) ----------
 box(6,22.5,0,10,6,3.4,"#dfe3e6","building2",{top:"#eef0f2",decor:()=>{let s="";for(let i=0;i<3;i++){const y0=23.2+i*1.8;s+=fX(16.001,y0,y0+1.3,0.1,2.4,"#2d3a44")+fX(16.002,y0+0.08,y0+1.22,0.2,2.3,"#a9b6be")}for(let x=6.4;x<15.6;x+=1.4)s+=fY(28.501,x,x+0.9,2.4,2.9,"#9fc4d4");return s}});
 trailerX(16.3,23.25,4.8,"#ffffff","building2");trailerX(16.3,26.85,4.8,"#e9edf0","building2");
 // shared chargers on the boundary
-for(let i=0;i<5;i++) charger(19.2+i*1.5,20.3,"shared","#E37222");
+for(let i=0;i<5;i++) charger(19.2+i*1.5,20.3,"shared","#2f6f8f");
 // ---------- radio tower and cloud ----------
-tower(3.9,25.4,10,"mast",27);
+tower(3.9,25.4,10,"mast");
 add(9000,"cloud",()=>{const [sx,sy]=P(9,22,16.5);return `<g opacity=".97"><ellipse cx="${sx}" cy="${sy}" rx="40" ry="15" fill="#fff" stroke="#bcd7e6"/><ellipse cx="${sx-19}" cy="${sy-9}" rx="19" ry="13" fill="#fff" stroke="#bcd7e6"/><ellipse cx="${sx+12}" cy="${sy-13}" rx="21" ry="15" fill="#fff"/></g>`});
 const DL='stroke="#6fb3d2" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"';
 line([3.9,25.4,9.6],[9,22,16.5],DL,"data");line([3.9,25.4,9.6],[2.5,12.5,3.7],DL,"data");line([3.9,25.4,9.6],[20,18.7,1.3],DL,"data");line([3.9,25.4,9.6],[32.6,13,2.6],DL,"data");line([3.9,25.4,9.6],[39.9,6,2.6],DL,"data");
 // ---------- motorway: Jonas's aerodynamic driverless truck + traffic ----------
-trailerY(32.0,8.0,5,"#ffffff","truck",{tractor:"#e6eef6",stripe:"#0065BD",logo:"#e6eef6"});
-trailerY(34.4,19.5,5,"#f3f5f7","truck",{cab:"#dfe5e9"});
+trailerY(32.0,8.0,5,"#ffffff","truck",{tractor:"#e6f4f1",stripe:"#2f8f86",logo:"#e6f4f1"});
+trailerY(34.4,19.5,5,"#f3f5f7","truck",{tractor:"#dfe5e9"});
 // speed limit sign (regulation)
 box(30.35,17.55,0,.12,.12,2.4,"#56616b","sign",{noShadow:true});
 add(30.4+17.6+5,"sign",()=>{const [sx,sy]=P(30.4,17.6,2.9);return `<circle cx="${sx}" cy="${sy}" r="9" fill="#fff" stroke="#d62828" stroke-width="3"/><text x="${sx}" y="${sy+3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#111">80</text>`});
 // ---------- external charging site (Luis): chargers, truck charging, canopy on pillars ----------
 for(let i=0;i<3;i++) charger(37.3,3.1+i*2.8,"pubcharge");
-trailerY(38.6,2.3,4.3,"#ffffff","truck",{tractor:"#dbe7f3",bias:0});
+trailerY(38.6,2.3,4.3,"#ffffff","truck",{tractor:"#d7efec",bias:0});
 [[37,2.5],[41.2,2.5],[37,11.4],[41.2,11.4]].forEach(([x,y])=>box(x,y,0,.16,.16,3.6,"#c3ccd2","pubcharge",{noShadow:true,bias:-0.5}));
-box(36.8,2.3,3.6,4.8,9.4,.3,"#e9eef1","pubcharge",{bias:40,noShadow:true,decor:()=>fX(41.601,2.3,11.7,3.6,3.9,"#0065BD")});
+box(36.8,2.3,3.6,4.8,9.4,.3,"#e9eef1","pubcharge",{bias:40,noShadow:true,decor:()=>fX(41.601,2.3,11.7,3.6,3.9,"#0F766E")});
 // second charging site (Yiqun)
-charger(37.4,15.6,"pubcharge");charger(37.4,19.2,"pubcharge");
-trailerY(38.6,14.7,3.9,"#f3f5f7","truck",{cab:"#dfe5e9",bias:0});
+for(let i=0;i<2;i++) charger(37.4,16.6+i*2.5,"pubcharge");
+box(38.6,16.3,0.55,1.3,4.0,2.1,"#f3f5f7","truck",{decor:()=>wheelsX(39.9,[16.8,17.5,18.2])});
 
 
 function turbine(x,y,H){add(x+y+0.3,"base",()=>{const b=P(x,y,0),t=P(x,y,H);let s=`<line x1="${b[0]}" y1="${b[1]}" x2="${t[0]}" y2="${t[1]}" stroke="#c2cbd1" stroke-width="3.2"/><line x1="${b[0]}" y1="${b[1]}" x2="${t[0]}" y2="${t[1]}" stroke="#f1f4f6" stroke-width="1.6"/>`;
   [0,120,240].forEach(a=>{const r=(a+15)*Math.PI/180,L=H*0.4*S;s+=`<line x1="${t[0]}" y1="${t[1]}" x2="${(t[0]+Math.cos(r)*L).toFixed(1)}" y2="${(t[1]+Math.sin(r)*L).toFixed(1)}" stroke="#b9c3ca" stroke-width="3" stroke-linecap="round"/><line x1="${t[0]}" y1="${t[1]}" x2="${(t[0]+Math.cos(r)*L).toFixed(1)}" y2="${(t[1]+Math.sin(r)*L).toFixed(1)}" stroke="#f7f9fa" stroke-width="1.6" stroke-linecap="round"/>`});
   return s+`<circle cx="${t[0]}" cy="${t[1]}" r="2.6" fill="#dfe5e9" stroke="#b9c3ca"/>`})}
 turbine(10,2.2,10);turbine(16,1.6,11);turbine(22,2.6,10);
-[[7,4.5],[12.5,4.8],[19,4.6],[25,4.2],[3,8],[2.6,16.4],[44,3],[44,10],[30,31],[18,31],[24,31.2]].forEach(([x,y])=>tree(x,y,0.95));
+[[7,4.5],[12.5,4.8],[19,4.6],[25,4.2],[3,8],[2.5,15],[44,3],[44,10],[30,31],[18,31],[24,31.2]].forEach(([x,y])=>tree(x,y,0.95));
 /* ===== draw scene ===== */
 const svg=$("#scene");
 items.sort((a,b)=>a.k-b.k);
 let html='<defs><linearGradient id="gGrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfead3"/><stop offset="1" stop-color="#c3d8b4"/></linearGradient><linearGradient id="gAsph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3abb1"/><stop offset="1" stop-color="#8c959c"/></linearGradient><linearGradient id="gYard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e6e8"/><stop offset="1" stop-color="#d2d7da"/></linearGradient><linearGradient id="gPV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5f7a"/><stop offset="1" stop-color="#1d3549"/></linearGradient><radialGradient id="gTree" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#8fbb7d"/><stop offset="1" stop-color="#45774a"/></radialGradient></defs>'+items.map(i=>`<g class="o" data-g="${i.g}">${i.svg()}</g>`).join("");
-html+='<g id="links" style="display:none">'+LINKS.map(([a,b])=>{const A=P(...THESES[a-1].at),B=P(...THESES[b-1].at);return `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#E37222" stroke-width="2.5" stroke-dasharray="6 4" opacity=".85"/>`}).join("")+"</g>";
+html+='<g id="links" style="display:none">'+LINKS.map(([a,b])=>{const A=P(...THESES[a-1].at),B=P(...THESES[b-1].at);return `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#F06A28" stroke-width="2.5" stroke-dasharray="6 4" opacity=".85"/>`}).join("")+"</g>";
 svg.innerHTML=html;
 {const bb=svg.getBBox(),VB=[bb.x-16,bb.y-24,bb.width+32,bb.height+40];svg.setAttribute("viewBox",VB.join(" "));const stg=svg.parentElement;
  THESES.forEach(t=>{const [sx,sy]=P(...t.at);const d=document.createElement("div");d.className="hs pin";d.dataset.n=t.n;d.style.left=((sx-VB[0])/VB[2]*100)+"%";d.style.top=((sy-VB[1])/VB[3]*100)+"%";
@@ -900,7 +780,7 @@ const CI={
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
 const ci=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${CI[k]||CI.data}</svg>`;
 const PATHS={
- all:{color:"#0065BD",eyebrow:"The Internet of Logistics",title:"One truck, six layers",
+ all:{color:"#0F766E",eyebrow:"The Internet of Logistics",title:"One truck, six layers",
   intro:"On the internet, independent networks cooperate because they share rules. Road freight needs the same: the truck is ready, but it only pays off when charging, data, operations, business models and regulation work together. Scroll and load the truck, layer by layer, or choose a role above for your own route.",
   stops:[
    {l:1,t:"Trucks, chargers, depots",c:"E-truck & chargers",i:"vehicle",x:"Electric trucks, chargers, depots, PV and batteries. The hardware exists, but it is planned for a driver and for one company at a time."},
@@ -910,7 +790,7 @@ const PATHS={
    {l:5,t:"Make it pay for everyone",c:"Business model",i:"euro",x:"Who pays, who earns, who shares? Shared chargers and data only happen if everyone involved gains from them."},
    {l:6,t:"Set the rules",c:"Clear rules",i:"rule",x:"Rules for driverless trucks, driving times, data protection and charging standards frame every other layer.",note:"No thesis focuses on regulation yet. Several touch it, and the website should say so."}],
   outro:"The truck is fully loaded: that is the Internet of Logistics. Choose a role at the top to see the route that matters most to you."},
- transport:{color:"#0065BD",eyebrow:"Your route · Transport",title:"From tour plan to shared depot",
+ transport:{color:"#0F766E",eyebrow:"Your route · Transport",title:"From tour plan to shared depot",
   intro:"You run trucks, tours and depots. This route starts where your day starts: the tour plan. At each stop your truck picks up what an electric, later driverless, fleet needs.",
   stops:[
    {l:4,t:"Plan tours around charging",c:"Tour & charging plan",i:"plan",th:["Yiqun","Damian"],x:"Electric tours only work when charging is part of the plan: where, when and how long each truck charges, and how fast it drives in between."},
@@ -919,7 +799,7 @@ const PATHS={
    {l:5,t:"Share chargers with neighbours",c:"Shared depot slots",i:"plug",th:["Thomas","Damian","Hesam"],x:"Your depot chargers stand idle for hours. Sharing or selling slots to neighbours turns a cost into revenue."},
    {l:2,t:"Decide at the hub",c:"Edge decisions",i:"cloud",th:["Alexandra"],x:"At the hub, bay allocation and rescheduling must keep working even when the link to the cloud drops."}],
   outro:"Your fleet now carries a plan, the right truck, local knowledge, shared chargers and robust decisions."},
- oem:{color:"#003359",eyebrow:"Your route · OEMs",title:"Build the truck the ecosystem needs",
+ oem:{color:"#153E5C",eyebrow:"Your route · OEMs",title:"Build the truck the ecosystem needs",
   intro:"You build trucks and their components. On this route the truck itself gets upgraded: each stop adds what an electric, driverless truck must bring to the system.",
   stops:[
    {l:1,t:"Design without a driver",c:"Driverless design",i:"vehicle",th:["Jonas"],x:"Without a driver, cab, cruising speed and battery can be designed differently. What does the best driverless electric truck look like?"},
@@ -928,7 +808,7 @@ const PATHS={
    {l:5,t:"Services around the truck",c:"Data services",i:"share",th:["Hesam"],x:"Vehicle data becomes valuable once it is shared, but only if the incentives for all actors are right."},
    {l:6,t:"Approval and operation rules",c:"Approval",i:"shield",th:[],x:"Rules for driverless operation frame everything above. None of the nine theses covers them directly yet."}],
   outro:"Your truck now carries a driverless design, sensors, a smart charging strategy, data services and the question of approval."},
- energy:{color:"#C45A12",eyebrow:"Your route · Charging & Energy",title:"Power for trucks that never sleep",
+ energy:{color:"#B7791F",eyebrow:"Your route · Charging & Energy",title:"Power for trucks that never sleep",
   intro:"You provide chargers, power and grid capacity. Driverless trucks charge around the clock, not when drivers take a break. Follow the energy from the charging site to the business model.",
   stops:[
    {l:1,t:"Build where trucks will charge",c:"Charging sites",i:"map",th:["Luis","Maika"],x:"Where should charging sites be, and how big, when trucks drive day and night and corridors must survive disruptions?"},
@@ -936,7 +816,7 @@ const PATHS={
    {l:3,t:"Know who comes when",c:"Arrival data",i:"data",th:["Thomas"],x:"If neighbours share arrival times and energy needs, fewer chargers can serve more trucks."},
    {l:5,t:"Open chargers to others",c:"Sharing model",i:"euro",th:["Thomas","Damian","Hesam"],x:"Sharing between firms needs prices, booking and a fair split of costs and revenue."}],
   outro:"Your site now carries a location, load management, arrival data and a sharing model."},
- data:{color:"#005293",eyebrow:"Your route · Data & Digital",title:"Follow the data",
+ data:{color:"#2A6FB0",eyebrow:"Your route · Data & Digital",title:"Follow the data",
   intro:"You build platforms, telematics and planning tools. This route follows the data from the sensor to the decision and to the question of why anyone would share it.",
   stops:[
    {l:2,t:"Measure on truck and site",c:"Sensor data",i:"sensor",th:["Alexandra"],x:"Trucks, chargers and hubs produce data. Where is it processed: on board, at the edge or in the cloud?"},
@@ -944,7 +824,7 @@ const PATHS={
    {l:4,t:"Turn data into decisions",c:"Decision logic",i:"plan",th:["Alexandra","Yiqun"],x:"Bay allocation, charging stops and speed: decisions that need fresh data, even when the network is slow."},
    {l:5,t:"Make sharing pay",c:"Sharing incentives",i:"euro",th:["Hesam"],x:"Why do companies start or stop sharing data, and which policies speed it up?"}],
   outro:"Your data now travels from sensor to decision, with a reason to share it."},
- public:{color:"#5E6A75",eyebrow:"Your route · Public sector",title:"From rules to resilient corridors",
+ public:{color:"#5b6b78",eyebrow:"Your route · Public sector",title:"From rules to resilient corridors",
   intro:"You set rules, fund infrastructure and keep corridors running. This route starts with the levers you hold.",
   stops:[
    {l:6,t:"Set the rules",c:"Policy levers",i:"rule",th:["Hesam"],x:"Which interventions speed up data sharing and electrification? Regulation itself is still a gap in this project.",note:"No thesis focuses on regulation yet."},
@@ -952,7 +832,7 @@ const PATHS={
    {l:4,t:"Keep corridors resilient",c:"Resilience plan",i:"shield",th:["Maika"],x:"What happens when a charging site fails or a road closes? Robust planning keeps freight moving."},
    {l:5,t:"Fund what pays off",c:"Funding case",i:"euro",th:["Thomas","Damian"],x:"Private chargers shared between firms could complement public charging and save public money."}],
   outro:"Your corridor now carries policy levers, a charging network, a resilience plan and a funding case."},
- society:{color:"#557A2A",eyebrow:"Your route · Society",title:"What changes along the road",
+ society:{color:"#4d8b3c",eyebrow:"Your route · Society",title:"What changes along the road",
   intro:"Drivers, residents and everyone who needs goods delivered. This route shows what electric and driverless freight means for people.",
   stops:[
    {l:6,t:"Rules that protect",c:"Safe operation",i:"shield",th:["Hesam"],x:"Driverless trucks, data sharing and new business models need rules that keep roads safe and data protected."},
@@ -970,15 +850,14 @@ function drawTruck(p){
   p.stops.forEach((st,i)=>{const x=40+i*600/(n-1);s+=`<g class="rstop" data-i="${i+1}" transform="translate(${x} 30)"><circle r="14" fill="#fff" stroke="#c9d4da" stroke-width="2"/><g transform="translate(-8 -8) scale(.667)" class="ri">${ci(st.i).replace('<svg viewBox="0 0 24 24" aria-hidden="true">','').replace('</svg>','')}</g></g>`});
   s+=`<g id="rtruck" transform="translate(40 30)"><circle r="6" fill="${p.color}" stroke="#fff" stroke-width="2"/></g>`;
   s+=`<line x1="0" y1="238" x2="${W}" y2="238" stroke="#c9d4da" stroke-width="2"/><line class="dash" x1="0" y1="254" x2="${W}" y2="254" stroke="#dfe6ea" stroke-width="3" stroke-dasharray="20 16"/>`;
-  s+=`<g id="truckG"><rect x="30" y="84" width="440" height="136" rx="2" fill="#fff" stroke="#9aa9b3" stroke-width="2"/>`;
+  s+=`<g id="truckG"><rect x="30" y="84" width="440" height="136" rx="8" fill="#fff" stroke="#9aa9b3" stroke-width="2"/>`;
   const cols=Math.min(3,n),rows=Math.ceil(n/3),gw=8,w=(420-(cols-1)*gw)/cols,h=rows===1?116:56;
-  // load like a real trailer: bottom row first, starting at the cab (right) and working back
-  p.stops.forEach((st,i)=>{const c=cols-1-(i%cols),r=rows-1-Math.floor(i/cols),x=40+c*(w+gw),y=94+r*(h+gw),col=getComputedStyle(document.documentElement).getPropertyValue("--L"+st.l).trim(),dark=!!L(st.l).dark;
-    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="none" stroke="#c9d4da" stroke-dasharray="5 4"/>`;
-    s+=`<g class="crate" data-i="${i+1}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="${col}"/><path d="M${x} ${y+h*0.5}h${w}" stroke="rgba(255,255,255,.18)" stroke-width="1"/><g transform="translate(${x+10} ${y+h/2-11}) scale(.92)" class="cicon${dark?" dk":""}">${CI[st.i]}</g><text x="${x+38}" y="${y+h/2}" class="ctext${dark?" dk":""}">${wrap2(st.c).map((ln,j,a)=>`<tspan x="${x+38}" dy="${j===0?(a.length>1?-7:0):15}">${esc(ln)}</tspan>`).join("")}</text></g>`});
+  p.stops.forEach((st,i)=>{const c=i%3,r=Math.floor(i/3),x=40+c*(w+gw),y=94+r*(h+gw),col=getComputedStyle(document.documentElement).getPropertyValue("--L"+st.l).trim(),dark=st.l===1;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="none" stroke="#dfe6ea" stroke-dasharray="5 4"/>`;
+    s+=`<g class="crate" data-i="${i+1}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${col}"/><path d="M${x} ${y+h*0.5}h${w}" stroke="rgba(255,255,255,.18)" stroke-width="1"/><g transform="translate(${x+10} ${y+h/2-11}) scale(.92)" class="cicon${dark?" dk":""}">${CI[st.i]}</g><text x="${x+38}" y="${y+h/2}" class="ctext${dark?" dk":""}">${wrap2(st.c).map((ln,j,a)=>`<tspan x="${x+38}" dy="${j===0?(a.length>1?-7:0):15}">${esc(ln)}</tspan>`).join("")}</text></g>`});
   s+=`<rect x="470" y="196" width="22" height="9" fill="#56616b"/>`;
   s+=`<path d="M490 218 V126 Q490 104 514 104 H566 Q612 104 628 146 L634 176 V218 Z" fill="${p.color}"/><path d="M572 116 Q604 118 618 148 H572 Z" fill="#fff" opacity=".55"/>`;
-  s+=`<text x="30" y="72" class="tlabel">${ROLE?"Load for "+esc(ROLES.find(r=>r.k===ROLE).name):"The Internet of Logistics"}</text>`;
+  s+=`<text x="30" y="72" class="tlabel">${ROLE?"Load for "+esc(ROLES.find(r=>r.k===ROLE).name):"Internet of Logistics"}</text>`;
   [92,150,410,520,600].forEach(cx=>{s+=`<g class="wheel" transform="translate(${cx} 222)"><circle r="15" fill="#2b3640"/><circle r="6" fill="#aab6be"/><path d="M0 -12V12M-12 0H12" stroke="#55616b" stroke-width="2"/></g>`});
   s+=`</g>`;sv.innerHTML=s;sv.setAttribute("aria-label",`An electric truck that is loaded at ${n} stops`);
 }
@@ -1030,7 +909,7 @@ function thesisPage(t){
   const others=t.layers.map(l=>{const os=THESES.filter(o=>o.n!==t.n&&o.layers.includes(l));return `<p class="hint">Also on L${l}: ${os.map(o=>`<a href="#thesis-${o.n}">${esc(o.label)}</a>`).join(" · ")||"no other thesis"}</p>`}).join("");
   return `<article class="thesis" id="thesis-${t.n}">
   <div class="tp-head"><div class="tp-icon">${svgI(t.icon)}</div><div>
-    <div class="num">Thesis ${t.n} of 9 · ${esc(GROUPS.find(g=>g.k===t.group).t)} · ${t.uni}</div><h3>${esc(t.title)}${t.tbc?'<span class="tbc">working title, to confirm</span>':""}</h3><div class="who">${esc(t.who)} · <a data-scene="${t.n}">show in the depot</a></div></div></div>
+    <div class="num">Thesis ${t.n} of 9 · ${t.uni} · ${esc(t.label)}</div><h3>${esc(t.title)}${t.tbc?'<span class="tbc">working title, to confirm</span>':""}</h3><div class="who">${esc(t.who)} · <a data-scene="${t.n}">show in the depot</a></div></div></div>
   <div class="kq"><b>Key question:</b> ${esc(t.q)}</div>
   <p class="tp-about">${esc(t.about)}</p>
   <nav class="tp-nav" aria-label="Sections of this thesis">${SECS.map(([k,nm],j)=>`<button data-sec="t${t.n}-${k}"><b>${j+1}</b>${nm}</button>`).join("")}<button data-sec="demo-${t.n}"><b>▸</b>Try it</button></nav>
@@ -1046,28 +925,15 @@ function thesisPage(t){
   <div class="tp-foot"><a href="#thesis-${prev.n}">← ${esc(prev.label)}</a><a href="#theses">All theses</a><a href="#thesis-${next.n}">${esc(next.label)} →</a></div></article>`}
 $("#thesisPages").innerHTML=THESES.map(thesisPage).join("");
 $("#thesisPages").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(!b)return;const el=document.getElementById(b.dataset.sec);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-130,behavior:"smooth"})});
-let TFILTER="all";
 function renderTgrid(){const r=ROLE&&ROLES.find(x=>x.k===ROLE),p=ROLE&&PATHS[ROLE];
   const mine=r?[...new Set([].concat(r.theses,...p.stops.map(s=>s.th||[])))].map(f=>byFirst(f).n):[];
-  if(TFILTER==="route"&&!r)TFILTER="all";
   const list=THESES.slice().sort((a,b)=>(mine.includes(b.n)-mine.includes(a.n))||a.n-b.n);
-  $("#thesesIntro").textContent=r?`Sorted for ${r.name}: the ${mine.length} theses on your route come first. Filter by missing piece, or point at a thesis to see which theses it is linked to.`:"Filter by the missing piece a thesis works on, or point at a thesis to see which theses it is linked to. Each thesis has its own page with a link you can share. Working titles, texts are drafts for the authors to check.";
-  const opts=[["all","All theses",THESES.length]].concat(r?[["route","On your route",mine.length]]:[]).concat(GROUPS.map(g=>[g.k,g.t,THESES.filter(t=>t.group===g.k).length]));
-  $("#tFilter").innerHTML=`<span class="cap">Show</span>`+opts.map(([k,nm,c])=>`<button data-f="${k}" class="${k==="route"?"route":""}" aria-pressed="${k===TFILTER}">${esc(nm)}<b>${c}</b></button>`).join("")+`<span class="count" id="tCount" aria-live="polite"></span>`;
-  const grid=$("#tgrid");
-  grid.innerHTML=list.map(t=>`<a class="tcard${mine.includes(t.n)?" mine":""}" href="#thesis-${t.n}" data-n="${t.n}" data-g="${t.group}"><span class="n">${svgI(t.icon)}</span><span class="lab">${esc(t.label)} · ${t.uni}</span>${mine.includes(t.n)?`<em class="foryou">On your route</em>`:""}<h4>${esc(t.title)}${t.tbc?'<span class="tbc">to confirm</span>':""}</h4><span class="who">${esc(t.who)}</span><span class="grp">${esc(GROUPS.find(g=>g.k===t.group).t)}</span></a>`).join("");
-  const apply=()=>{let n=0;grid.querySelectorAll(".tcard").forEach(c=>{const k=+c.dataset.n,show=TFILTER==="all"||(TFILTER==="route"?mine.includes(k):c.dataset.g===TFILTER);c.hidden=!show;if(show)n++});
-    $("#tFilter").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===TFILTER)));
-    $("#tCount").textContent=TFILTER==="all"?"":`${n} of ${THESES.length} theses`};
-  $("#tFilter").onclick=e=>{const b=e.target.closest("button");if(!b)return;TFILTER=(b.dataset.f===TFILTER&&TFILTER!=="all")?"all":b.dataset.f;apply()};
-  const on=n=>{const t=THESES[n-1];grid.classList.add("hl");grid.querySelectorAll(".tcard").forEach(c=>{const k=+c.dataset.n;c.classList.toggle("cur",k===n);c.classList.toggle("lnk",t.links.includes(k))})};
-  const off=()=>{grid.classList.remove("hl");grid.querySelectorAll(".tcard").forEach(c=>c.classList.remove("cur","lnk"))};
-  grid.querySelectorAll(".tcard").forEach(c=>{const n=+c.dataset.n;c.addEventListener("mouseenter",()=>on(n));c.addEventListener("focus",()=>on(n));c.addEventListener("mouseleave",off);c.addEventListener("blur",off)});
-  apply()}
+  $("#thesesIntro").textContent=r?`Sorted for ${r.name}: the ${mine.length} theses on your route come first. Each has its own page with a link you can share.`:"Each thesis has its own page with a link you can share. Working titles as of 09.12.2026, texts are drafts for the authors to check.";
+  $("#tgrid").innerHTML=list.map(t=>`<a class="tcard${mine.includes(t.n)?" mine":""}" href="#thesis-${t.n}"><span class="n">${svgI(t.icon)}</span><span>${esc(t.label)} · ${t.uni}</span>${mine.includes(t.n)?`<em class="foryou">On your route</em>`:""}<h4>${esc(t.title)}${t.tbc?'<span class="tbc">to confirm</span>':""}</h4><span>${esc(t.who)}</span></a>`).join("")}
 renderTgrid();
 
 document.querySelectorAll("[data-scene]").forEach(a=>a.onclick=()=>{const n=+a.dataset.scene;location.hash="#explore";setTimeout(()=>{showLayer(0);showThesis(n)},50)});
-const AV=["#0065BD","#005293","#3070B3","#003359","#0065BD","#005293","#3070B3","#003359","#5E6A75"];
+const AV=["#0F766E","#1D6273","#2A8C8C","#153E5C","#F06A28","#4FB0A5","#5b6b78","#0B5752","#3b3f46"];
 $("#teamGrid").innerHTML=THESES.map((t,i)=>`<div class="member"><div class="avatar" style="background:${AV[i]}">${t.who.split(" ").map(w=>w[0]).slice(0,2).join("")}</div><div><b>${esc(t.who)}</b><span>${t.uni==="TUM"?"Technical University of Munich":"KTH Royal Institute of Technology"} · <a href="#thesis-${t.n}">Thesis ${t.n}</a></span></div></div>`).join("");
 
 
@@ -1148,7 +1014,7 @@ function evalTruck(s,d,v,B,Pc){
 function optimise(s){let best=null;
   for(let v=60;v<=80;v+=5)for(let B=200;B<=900;B+=50)for(const Pc of [400,1000]){const r=evalTruck(s,true,v,B,Pc);if(!r)continue;const k=s.metric==="tkm"?r.perTkm:r.perKm;if(!best||k<(s.metric==="tkm"?best.perTkm:best.perKm))best=r}
   return best}
-const COST_COL={vehicle:"#003359",battery:"#3070B3",energy:"#F2A541",people:"#E37222",other:"#9aa5ad"};
+const COST_COL={vehicle:"#153E5C",battery:"#2A8C8C",energy:"#F2A541",people:"#F06A28",other:"#9aa5ad"};
 const COST_NAME={vehicle:"Vehicle",battery:"Battery",energy:"Energy",people:"Driver / remote operator",other:"Maintenance, insurance"};
 demoFrame("jonas","Find the optimal driverless truck for your use case",`<p style="margin:0 0 12px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);color:#8a3512;font-size:.85rem"><b>Demo data.</b> All numbers in this calculator are illustrative values for the website demo. They are not thesis results.</p>
  <p class="preset">Describe your transport task like a forwarder would. <a href="#" id="jPreset">Example: weight-limited regional distribution, 200 km radius, own depot charger, no CPO contract</a></p>
@@ -1205,8 +1071,8 @@ function runLuis(){const mode=segVal("lMode"),R=+$("#lRange").value;$("#lRangeV"
   const len=800,trucks=200,e=1.1,P=1000,energy=trucks*len*e/1000; // MWh/day
   const auto=mode==="auto",spacing=auto?Math.round(R*0.8/25)*25:50,sites=Math.floor(len/spacing),
     chargers=Math.ceil(energy/(P/1000)/(auto?24:10)*(auto?1.3:2.0)),per=Math.ceil(chargers/sites),util=energy/(chargers*24*P/1000)*100;
-  let s=`<line x1="20" y1="80" x2="780" y2="80" stroke="#9aa5ad" stroke-width="10" stroke-linecap="round"/><text x="20" y="120" font-size="13" fill="#5E6A75">Munich</text><text x="780" y="120" font-size="13" fill="#5E6A75" text-anchor="end">Hamburg</text>`;
-  for(let i=1;i<=sites;i++){const x=20+760*(i*spacing/len);if(x>778)break;const r=Math.min(26,5+per*1.6);s+=`<circle cx="${x}" cy="80" r="${r}" fill="${auto?"#0065BD":"#64A0C8"}" opacity=".85" stroke="#fff" stroke-width="2"/><text x="${x}" y="${80-r-6}" font-size="11" text-anchor="middle" fill="#0F2233">${per}</text>`}
+  let s=`<line x1="20" y1="80" x2="780" y2="80" stroke="#9aa5ad" stroke-width="10" stroke-linecap="round"/><text x="20" y="120" font-size="13" fill="#5b6b78">Munich</text><text x="780" y="120" font-size="13" fill="#5b6b78" text-anchor="end">Hamburg</text>`;
+  for(let i=1;i<=sites;i++){const x=20+760*(i*spacing/len);if(x>778)break;const r=Math.min(26,5+per*1.6);s+=`<circle cx="${x}" cy="80" r="${r}" fill="${auto?"#0F766E":"#4FB0A5"}" opacity=".85" stroke="#fff" stroke-width="2"/><text x="${x}" y="${80-r-6}" font-size="11" text-anchor="middle" fill="#0F2233">${per}</text>`}
   $("#lSvg").innerHTML=s;
   $("#lKpis").innerHTML=`<div class="kpi"><small>Charging sites</small><strong>${sites}</strong></div><div class="kpi"><small>Chargers per site</small><strong>${per}</strong></div><div class="kpi"><small>Chargers in total</small><strong>${chargers}</strong></div><div class="kpi"><small>Average utilisation</small><strong>${fmt(util)} %</strong></div>`}
 bindSeg("lMode",runLuis);$("#lRange").oninput=runLuis;runLuis();
@@ -1214,8 +1080,8 @@ bindSeg("lMode",runLuis);$("#lRange").oninput=runLuis;runLuis();
 /* ===== chart helper (24 h lines) ===== */
 function chart24(series,max,unit){const W=760,H=200,px=40,py=14;const X=h=>px+h*(W-px-10)/24,Y=v=>H-py-(v/max)*(H-2*py);
   let s=`<line x1="${px}" y1="${H-py}" x2="${W-10}" y2="${H-py}" stroke="#cfd8dd"/>`;
-  for(let h=0;h<=24;h+=6)s+=`<text x="${X(h)}" y="${H}" font-size="11" fill="#5E6A75" text-anchor="${h===24?"end":h===0?"start":"middle"}">${String(h).padStart(2,"0")}:00</text>`;
-  for(let k=0;k<=1;k+=0.5)s+=`<text x="${px-6}" y="${Y(max*k)+4}" font-size="10" fill="#5E6A75" text-anchor="end">${fmt(max*k)}</text><line x1="${px}" x2="${W-10}" y1="${Y(max*k)}" y2="${Y(max*k)}" stroke="#eef2f4"/>`;
+  for(let h=0;h<=24;h+=6)s+=`<text x="${X(h)}" y="${H}" font-size="11" fill="#5b6b78" text-anchor="${h===24?"end":h===0?"start":"middle"}">${String(h).padStart(2,"0")}:00</text>`;
+  for(let k=0;k<=1;k+=0.5)s+=`<text x="${px-6}" y="${Y(max*k)+4}" font-size="10" fill="#5b6b78" text-anchor="end">${fmt(max*k)}</text><line x1="${px}" x2="${W-10}" y1="${Y(max*k)}" y2="${Y(max*k)}" stroke="#eef2f4"/>`;
   series.forEach(se=>{const d=se.v.map((v,h)=>`${h?"L":"M"}${X(h+0.5).toFixed(1)},${Y(v).toFixed(1)}`).join("");
     s+=se.fill?`<path d="${d}L${X(23.5)},${Y(0)}L${X(0.5)},${Y(0)}Z" fill="${se.c}" opacity=".25"/><path d="${d}" fill="none" stroke="${se.c}" stroke-width="2.5"/>`:`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="2.5" ${se.dash?'stroke-dasharray="6 4"':""}/>`});
   return `<svg viewBox="0 0 ${W} ${H+4}" style="width:100%;height:auto">${s}</svg><div class="legend">${series.map(se=>`<span><i style="background:${se.c}"></i>${se.n}</span>`).join("")}<span>${unit}</span></div>`}
@@ -1234,7 +1100,7 @@ function runDamian(){const nV=+$("#dVis").value,bat=segVal("dBat")==="on";$("#dV
   let soc=bat?200:0;const grid=[];
   for(let h=0;h<24;h++){let net=load[h]-pv[h];if(bat){if(net<0){const c=Math.min(-net,600-soc,300);soc+=c*0.95;net+=c}else if(net>300){const dch=Math.min(net-300,soc,300);soc-=dch;net-=dch}}grid.push(net)}
   const gridPlus=grid.map(v=>Math.max(0,v));const peak=Math.max(...gridPlus),pvSum=pv.reduce((a,b)=>a+b,0),feed=grid.filter(v=>v<0).reduce((a,b)=>a-b,0);
-  $("#dChart").innerHTML=chart24([{n:"PV generation",c:"#F2A541",v:pv,fill:true},{n:"Charging demand",c:"#003359",v:load},{n:"Drawn from grid",c:"#E37222",v:gridPlus,dash:true}],Math.max(900,Math.ceil(Math.max(...load)/100)*100),"kW");
+  $("#dChart").innerHTML=chart24([{n:"PV generation",c:"#F2A541",v:pv,fill:true},{n:"Charging demand",c:"#153E5C",v:load},{n:"Drawn from grid",c:"#F06A28",v:gridPlus,dash:true}],Math.max(900,Math.ceil(Math.max(...load)/100)*100),"kW");
   $("#dKpis").innerHTML=`<div class="kpi"><small>Grid peak</small><strong>${fmt(peak)} kW</strong></div><div class="kpi"><small>PV used on site</small><strong>${fmt((1-feed/pvSum)*100)} %</strong></div><div class="kpi"><small>Energy sold to visitors</small><strong>${fmt(nV*250)} kWh</strong></div><div class="kpi"><small>Margin per day</small><strong>${fmt(nV*250*0.12)} €</strong></div>`}
 $("#dVis").oninput=runDamian;bindSeg("dBat",runDamian);runDamian();
 
@@ -1248,7 +1114,7 @@ function flatten(arr,shift){const a=arr.slice();for(let it=0;it<200;it++){let pk
 function runThomas(){const m=segVal("tMode");const sum=[...Array(24)].map((_,h)=>FIRMS.reduce((s,f)=>s+f[h],0));
   const sep=FIRMS.reduce((s,f)=>s+Math.max(...f),0),share=Math.max(...sum),infoArr=flatten(sum,2),info=Math.max(...infoArr);
   const cur=m==="sep"?sep:m==="share"?share:info;
-  const series=m==="sep"?FIRMS.map((f,i)=>({n:"Firm "+"ABC"[i],c:["#003359","#3070B3","#F2A541"][i],v:f})):[{n:"All three firms",c:"#003359",v:sum,fill:true}].concat(m==="info"?[{n:"After coordination",c:"#E37222",v:infoArr,dash:true}]:[]);
+  const series=m==="sep"?FIRMS.map((f,i)=>({n:"Firm "+"ABC"[i],c:["#153E5C","#2A8C8C","#F2A541"][i],v:f})):[{n:"All three firms",c:"#153E5C",v:sum,fill:true}].concat(m==="info"?[{n:"After coordination",c:"#F06A28",v:infoArr,dash:true}]:[]);
   $("#tChart").innerHTML=chart24(series,Math.max(...sum)+1,"trucks charging at once");
   $("#tKpis").innerHTML=`<div class="kpi hi"><small>Chargers needed</small><strong>${cur}</strong></div><div class="kpi"><small>Each firm alone</small><strong>${sep}</strong></div><div class="kpi"><small>Shared</small><strong>${share}</strong></div><div class="kpi"><small>Shared + information</small><strong>${info}</strong></div>`}
 bindSeg("tMode",runThomas);runThomas();
